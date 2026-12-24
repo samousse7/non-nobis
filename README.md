@@ -22,4 +22,4 @@ Chaque événement porte sa mention : avéré, débattu, légende ou fiction. Le
 
 ## Crédits
 
-Côtes et fleuves : Natural Earth, domaine public. Forme de base des têtes : MakeHuman, CC0, retravaillée. Polices : Grenze et Grenze Gotisch, licence OFL.
+Côtes et fleuves : Natural Earth, domaine public. Relief des cartes des récits : GEBCO_08, mis en image par la NASA (Visible Earth), domaine public, hauteurs exagérées. Le relief du Razès est sculpté à la main. Forme de base des têtes : MakeHuman, CC0, retravaillée. Polices : Grenze et Grenze Gotisch, licence OFL.

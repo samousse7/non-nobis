@@ -1,6 +1,7 @@
 // L'écran des récits : une carte à gauche, une page à droite. Chaque récit fournit ses lieux, ses jauges et ses actions.
 import * as RC from "./recits.js";
 import { FONDS } from "./recits-cartes.js";
+import { dessinRelief } from "./recits-relief.js";
 import { portrait, icone, portraitQ } from "./dessins.js";
 import { banniere } from "./scenes.js";
 import { ouvrirBataille, fermerBataille } from "./bataille.js";
@@ -63,7 +64,9 @@ function combattre() { h.fermer(); ouvrirBataille(R, R.bataille.B, { sauver, ter
 // ---------- la carte ----------
 let k_ = 1; const LOS = k => `<pattern id="r-los" width="72" height="120" patternUnits="userSpaceOnUse" patternTransform="scale(${k.toFixed(2)})"><rect width="72" height="120" fill="#1b3a82"/><path d="M36,0 L72,60 L36,120 L0,60Z" fill="#17337a"/><path d="M36,0 L72,60 L36,120 L0,60Z" fill="none" stroke="#0c1c4e" stroke-width="1.6"/></pattern>`;
 function dessinerCarte() {
-  const T = RC.T(R), D = T.carte(R, lieu), box = $("r-carte"), W = box.clientWidth || 600, H = box.clientHeight || 400; if (D.svg) { box.innerHTML = D.svg(W, H); return; }
+  const T = RC.T(R), D = T.carte(R, lieu), box = $("r-carte"), W = box.clientWidth || 600, H = box.clientHeight || 400; if (D.svg || D.relief) { // l'image du fond est gardée d'un dessin à l'autre, pour ne pas clignoter
+    const av = box.querySelector("image.fond"); box.innerHTML = D.svg ? D.svg(W, H) : dessinRelief(D, W, H); const ap = box.querySelector("image.fond"); if (av && ap && av.getAttribute("href") === ap.getAttribute("href")) { for (const q of ["x", "y", "width", "height"]) av.setAttribute(q, ap.getAttribute(q)); ap.replaceWith(av); } return;
+  }
   const F = FONDS[D.fond], [a, b, c, d] = D.cadre, P = [[a, b], [c, b], [a, d], [c, d], [(a + c) / 2, b], [(a + c) / 2, d]].map(q => F.p(...q)), x0 = Math.min(...P.map(p => p[0])), x1 = Math.max(...P.map(p => p[0])), y0 = Math.min(...P.map(p => p[1])), y1 = Math.max(...P.map(p => p[1])), k = Math.max((x1 - x0) / W, (y1 - y0) / H), L = Object.fromEntries(D.lieux.map(l => [l.id, F.p(...l.ll)])), pt = q => Array.isArray(q) ? F.p(...q) : L[q]; k_ = k;
   const fs = 15 * k, tx = (x, y, t, cls = "", s = fs, anc = "middle") => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" class="${cls}" style="font-size:${s.toFixed(1)}px;stroke-width:${(3.6 * k).toFixed(1)}px">${esc(t)}</text>`;
   let s = `<svg viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Carte"><defs>${LOS(k)}</defs><rect x="${x0 - 9000}" y="${y0 - 9000}" width="18000" height="18000" fill="url(#r-los)"/>`;

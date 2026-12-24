@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Non nobis</title>
+<meta name="description" content="Jeu de gestion historique au tour par tour où l'on dirige l'Ordre du Temple, de 1119 à 1187 puis pendant le procès de 1306 à 1314. Carte tactile de l'Europe et de la Terre sainte dessinée comme un vitrail, prêts aux rois, diplomatie avec Saladin, interrogatoires, concile de Vienne, Jacques de Molay. Les batailles, dont Hattin et Miravet, se jouent sur une grille isométrique en relief, dans l'esprit de Final Fantasy Tactics. Musique originale. Pensé pour iPad.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f0d16">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;500;600&family=Grenze:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="icon" href="img/icone.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="carte" aria-label="Carte de l'Europe et de la Terre sainte"></canvas>
+<header id="haut" hidden>
+  <button id="date" type="button"></button>
+  <div id="ressources"></div>
+  <button id="menu" type="button" aria-label="Menu"></button>
+</header>
+<div id="outils" hidden></div>
+<div id="message" role="status" aria-live="polite"></div>
+<aside id="panneau" hidden>
+  <nav id="onglets" aria-label="Rubriques"></nav>
+  <div id="contenu"></div>
+  <footer id="pied"><div id="ordres"></div><button id="fin" type="button"></button></footer>
+</aside>
+<section id="bataille" hidden aria-label="Champ de bataille">
+  <canvas id="champ"></canvas>
+  <header id="b-haut"><div id="b-titre"></div><div id="b-menu"><button type="button" id="b-auto" data-b="auto" aria-pressed="false">Auto</button><button type="button" id="b-vite" data-b="vite" aria-pressed="false">Rapide</button><button type="button" id="b-retraite" data-b="retraite"></button><button type="button" id="b-guide" data-a="guide:combat" aria-label="Comment marche le combat">?</button></div></header>
+  <div id="b-ordre" aria-label="Ordre de jeu"></div>
+  <div id="b-annonce" role="status"></div>
+  <div id="b-charge" role="status" hidden></div>
+  <footer id="b-bas"></footer>
+</section>
+<div id="voile" hidden><section id="fenetre" role="dialog" aria-modal="true"></section></div>
+<section id="titre">
+  <div class="cadre">
+    <h1>Non nobis</h1>
+    <p>Neuf chevaliers, une route dangereuse, presque pas d'argent. Dirigez l'Ordre du Temple de Maître en Maître, sur la carte comme sur le champ de bataille.</p>
+    <div id="lancer"><p id="chargement">Préparation de la carte…</p></div>
+    <small>Prototype. De 1119 à 1187, puis le procès de 1306 à 1314. Le son démarre au premier toucher et se règle dans le menu.</small>
+  </div>
+</section>
+<script type="module" src="js/interface.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{ "name": "Non nobis", "short_name": "Non nobis", "lang": "fr", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#0f0d16", "theme_color": "#0f0d16", "icons": [{ "src": "img/icone.png", "sizes": "512x512", "type": "image/png" }] }

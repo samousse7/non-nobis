@@ -18,7 +18,7 @@ def unites():
     """une planche par figurine, tête comprise"""
     J={}; t=time.time()
     for n in (sys.argv[2:] or [n for n in U.STYLES if n[:4] not in('chev','cav0','cav1','cav2','infi')]):
-        RES=600 if n in U.MONTES else 520; sc,co,d=scene(RES,UN); cadrer(co,d,RES,UN,.2); lum(); L=[]; tmp=f'/tmp/spr/u{os.getpid()}'
+        RES=600 if n in U.MONTES or n=='mang' else 520; sc,co,d=scene(RES,UN); cadrer(co,d,RES,UN,.2); lum(); L=[]; tmp=f'/tmp/spr/u{os.getpid()}'
         for f in U.FRAMES:
             for dr in(0,1): U.monter(n,f,dr); rendre(sc,tmp,8); vider(); L.append((f+str(dr),contour.finir(tmp,3.6),RES/2,RES*.8))
         J[n]=ranger(L,n); print(n,round(time.time()-t),flush=True)

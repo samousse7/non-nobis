@@ -28,6 +28,14 @@ export const TYPES = {
   arag: { n: "Almogavre", pv: 23, a: 9, d: 3, v: 9, m: 5, s: 4, por: [1, 2], capa: ["estoc"] },
   carg: { n: "Chevalier d'Aragon", pv: 35, a: 12, d: 7, v: 7, m: 4, s: 3, por: [1, 1], capa: ["ecu", "taille"] },
   turc: { n: "Archer monté", pv: 22, a: 8, d: 2, v: 9, m: 6, s: 1, por: [2, 4], tir: 1, monte: 1, capa: ["volee"] },
+  bahr: { n: "Mamelouk du sultan", pv: 35, a: 12, d: 7, v: 7, m: 4, s: 3, por: [1, 1], capa: ["ecu", "taille", "rempart"] },
+  mong: { n: "Cavalier mongol", pv: 24, a: 9, d: 3, v: 10, m: 7, s: 1, por: [2, 5], tir: 1, monte: 1, capa: ["parthe", "volee"] },
+  teut: { n: "Chevalier teutonique", pv: 37, a: 11, d: 7, v: 6, m: 4, s: 3, por: [1, 1], capa: ["rempart", "ecu", "taille"] },
+  cteu: { n: "Teutonique monté", pv: 35, a: 11.5, d: 6, v: 7, m: 6, s: 1, por: [1, 1], monte: 1, capa: ["charge", "percee"] },
+  mang: { n: "Mangonneau", pv: 42, a: 14, d: 3, v: 4, m: 0, s: 0, por: [3, 9], tir: 1, machine: 1, capa: ["boulet"] },
+  chri: { n: "Chevalier du Christ", pv: 36, a: 11.5, d: 7, v: 7, m: 4, s: 3, por: [1, 1], capa: ["ecu", "rempart", "taille"] },
+  cchr: { n: "Chevalier du Christ", pv: 34, a: 11.5, d: 6, v: 8, m: 6, s: 1, por: [1, 1], monte: 1, capa: ["charge", "percee"] },
+  gine: { n: "Cavalier de Grenade", pv: 24, a: 9, d: 3, v: 10, m: 7, s: 1, por: [1, 3], tir: 1, monte: 1, capa: ["parthe"] },
 };
 // c : coût en ferveur, niv : niveau requis
 export const CAPAS = {
@@ -43,6 +51,8 @@ export const CAPAS = {
   perce: { n: "Carreau lourd", c: 2, k: 1.15, perceArmure: 1, d: "Ignore l'armure." },
   cloue: { n: "Tir aux jambes", c: 2, k: .75, ralentit: 1, d: "Blesse et réduit le déplacement au prochain tour." },
   volee: { n: "Volée", c: 3, k: .7, zone: 1, por: [2, 5], niv: 2, d: "Touche une case et ses quatre voisines." },
+  parthe: { n: "Tir en fuite", c: 1, k: .95, por: [1, 4], recule: 2, d: "Tire, même au contact, puis s'éloigne de deux cases." },
+  boulet: { n: "Boulet", c: 1, k: .85, zone: 1, por: [3, 9], niv: 1, d: "Une pierre de cent livres. Touche une case et ses quatre voisines, par-dessus les murs." },
   soin: { n: "Soigner", c: 1, soin: 1, por: [0, 2], d: "Rend de la vie à un allié proche." },
   benir: { n: "Bénir", c: 1, por: [1, 3], bene: 1, d: "Donne 2 de ferveur à un allié." },
   priere: { n: "Prière commune", c: 3, soi: 1, niv: 3, d: "Soigne un peu tous les alliés à 2 cases." },
@@ -96,7 +106,7 @@ const voisins = (B, u, f = () => true) => DIRS.map(([a, b]) => sur(B, u.x + a, u
 export function cout(B, u, x0, y0, x1, y1) { const a = T(B, x0, y0), c = T(B, x1, y1); if (!c || c.eau === 2 || c.a && BLOQUE.has(c.a)) return 99; const dz = c.z - a.z, m = TYPES[u.type]?.monte; let k = 1; if (dz > 0 && dz > u.saut || dz < 0 && -dz > u.saut + 2) { const e = (a.ech && y1 === y0 - 1) || (c.ech && y1 === y0 + 1); if (!e || m) return 99; k = 2; } if (c.eau) k += 1; if (c.feu) k += 2; if (LENT.has(c.a)) { if (m && c.a === "decombres") return 99; k += 1; } return k; }
 export function distances(B, x, y, u) { const D = new Array(B.l * B.h).fill(999), F = [[x, y]]; D[y * B.l + x] = 0; while (F.length) { const [a, b] = F.shift(), d = D[b * B.l + a]; for (const [i, j] of DIRS) { const p = a + i, q = b + j; if (!T(B, p, q)) continue; const k = cout(B, u, a, b, p, q); if (k > 50) continue; if (d + k < D[q * B.l + p]) { D[q * B.l + p] = d + k; F.push([p, q]); } } } return D; }
 export function atteignables(B, u) { // Map "x,y" -> {c, de}
-  const R = new Map([[u.x + "," + u.y, { x: u.x, y: u.y, c: 0, de: null }]]), F = [[u.x, u.y]], mv = Math.max(1, u.mov - (u.et.cloue ? 2 : 0)); while (F.length) { const [a, b] = F.shift(), r = R.get(a + "," + b); for (const [i, j] of DIRS) { const p = a + i, q = b + j; if (!T(B, p, q)) continue; const v = sur(B, p, q); if (v && !amis(v.camp, u.camp)) continue; const c = r.c + cout(B, u, a, b, p, q); if (c > mv) continue; const o = R.get(p + "," + q); if (!o || c < o.c) { R.set(p + "," + q, { x: p, y: q, c, de: a + "," + b }); F.push([p, q]); } } } return R;
+  const R = new Map([[u.x + "," + u.y, { x: u.x, y: u.y, c: 0, de: null }]]), F = [[u.x, u.y]], mv = u.mov ? Math.max(1, u.mov - (u.et.cloue ? 2 : 0)) : 0; while (F.length) { const [a, b] = F.shift(), r = R.get(a + "," + b); for (const [i, j] of DIRS) { const p = a + i, q = b + j; if (!T(B, p, q)) continue; const v = sur(B, p, q); if (v && !amis(v.camp, u.camp)) continue; const c = r.c + cout(B, u, a, b, p, q); if (c > mv) continue; const o = R.get(p + "," + q); if (!o || c < o.c) { R.set(p + "," + q, { x: p, y: q, c, de: a + "," + b }); F.push([p, q]); } } } return R;
 }
 export function cheminVers(R, x, y) { const L = []; let k = x + "," + y; while (k) { const r = R.get(k); if (!r) return null; L.unshift([r.x, r.y]); k = r.de; } return L; }
 export const libre = (B, x, y, u) => { const v = B.unites.find(v => v !== u && !v.parti && v.x === x && v.y === y); return !v; };
@@ -109,7 +119,7 @@ export function cibles(B, u, cap) { // cases visables
   const C = CAPAS[cap], t = TYPES[u.type], L = []; if (C.soi) return [[u.x, u.y]]; const [p0, p1] = C.por || t.por, z0 = T(B, u.x, u.y).z;
   if (C.charge) { for (const [i, j] of DIRS) { let za = z0; for (let n = 1; n <= p1; n++) { const x = u.x + i * n, y = u.y + j * n, c = T(B, x, y); if (!c || Math.abs(c.z - za) > 1 || c.eau || c.a && (BLOQUE.has(c.a) || LENT.has(c.a))) break; za = c.z; const v = B.unites.find(v => !v.parti && v.x === x && v.y === y && v.ko === null); if (v) { if (n >= p0 && !amis(v.camp, u.camp)) L.push([x, y]); break; } if (B.unites.some(v => !v.parti && v.x === x && v.y === y)) break; } } return L; }
   const lg = C.ligne ?? (cap === "frappe" && t.ligne), tir = t.tir && !C.por?.includes(1); const bonus = t.tir && cap !== "volee" ? Math.floor(Math.max(0, z0) / 3) : 0;
-  for (let y = Math.max(0, u.y - p1 - bonus); y <= Math.min(B.h - 1, u.y + p1 + bonus); y++) for (let x = Math.max(0, u.x - p1 - bonus); x <= Math.min(B.l - 1, u.x + p1 + bonus); x++) { const d = Math.abs(x - u.x) + Math.abs(y - u.y), c = T(B, x, y); if (d < p0 || d > p1 + bonus) continue; if (lg && x !== u.x && y !== u.y) continue; if (!t.tir && !C.soin && !C.bene && Math.abs(c.z - z0) > (lg ? 4 : 3)) continue; if (t.tir && !vue(B, u, x, y)) continue; L.push([x, y]); } return L;
+  for (let y = Math.max(0, u.y - p1 - bonus); y <= Math.min(B.h - 1, u.y + p1 + bonus); y++) for (let x = Math.max(0, u.x - p1 - bonus); x <= Math.min(B.l - 1, u.x + p1 + bonus); x++) { const d = Math.abs(x - u.x) + Math.abs(y - u.y), c = T(B, x, y); if (d < p0 || d > p1 + bonus) continue; if (lg && x !== u.x && y !== u.y) continue; if (!t.tir && !C.soin && !C.bene && Math.abs(c.z - z0) > (lg ? 4 : 3)) continue; if (t.tir && !t.machine && !vue(B, u, x, y)) continue; L.push([x, y]); } return L;
 }
 export function valable(B, u, cap, x, y) { const C = CAPAS[cap]; if (C.soi) return true; if (C.releve) { const v = sur(B, x, y, true); return !!v && amis(v.camp, u.camp) && v.camp !== "e"; } const v = sur(B, x, y); if (C.soin) return !!v && amis(v.camp, u.camp) && v.pv < v.pvm; if (C.bene) return !!v && v !== u && amis(v.camp, u.camp); if (C.zone) return [[0, 0], ...DIRS].some(([i, j]) => { const w = sur(B, x + i, y + j); return w && !amis(w.camp, u.camp); }); return !!v && !amis(v.camp, u.camp); }
 export function cotes(a, c) { // d'où vient le coup : face, flanc, dos
@@ -146,12 +156,16 @@ export function agir(B, u, cap, x, y) {
   if (C.releve) { const v = sur(B, x, y, true); v.ko = null; v.pv = Math.round(v.pvm * (u.type === "infi" ? .5 : .28)); v.ct = 0; E.push({ e: "geste", u: u.id, cap }, { e: "leve", u: v.id, pv: v.pv }); u.xp += 6; if (v.fid && u.fid) souvenir(B, "releve", u.fid, v.fid); return E; }
   if (C.charge) { const i = Math.sign(x - u.x), j = Math.sign(y - u.y), ch = [[u.x, u.y]], P = prevoir(B, u, c, cap); const ox = u.x, oy = u.y; while (Math.abs(x - u.x) + Math.abs(y - u.y) > 1) { u.x += i; u.y += j; ch.push([u.x, u.y]); } E.push({ e: "charge", u: u.id, ch, dir: u.dir }); const n = ch.length; const sv = { x: u.x, y: u.y }; u.x = ox; u.y = oy; frapper(B, u, c, cap, E); u.x = sv.x; u.y = sv.y; if (C.perce) { const w = sur(B, x + i, y + j); if (w && !amis(w.camp, u.camp)) frapper(B, u, w, "frappe", E, .8); } pousser(B, c, i, j, E); u.bouge = true; apres(B, u, c, E, cap); return E; }
   E.push({ e: TYPES[u.type].tir ? "tir" : "coup", u: u.id, x, y, cap }); if (C.zone) { for (const [i, j] of [[0, 0], ...DIRS]) { const w = sur(B, x + i, y + j); if (w && !amis(w.camp, u.camp)) frapper(B, u, w, cap, E); } u.xp += 1; return E; }
-  const P = frapper(B, u, c, cap, E); if (debout(c)) { if (C.pousse) { c.ct -= 25; pousser(B, c, Math.sign(x - u.x), Math.sign(y - u.y), E); } if (C.ralentit) { c.et.cloue = 1; E.push({ e: "mot", u: c.id, t: "Ralenti" }); } if (P.appui) { const v = U(B, P.appui); tourne(v, c.x, c.y); E.push({ e: "mot", u: v.id, t: "Ensemble !" }, { e: "coup", u: v.id, x: c.x, y: c.y, cap: "frappe" }); frapper(B, v, c, "frappe", E, .5); souvenir(B, "ensemble", u.fid, v.fid); } } apres(B, u, c, E, cap); return E;
+  const P = frapper(B, u, c, cap, E); if (C.recule) { reculer(B, u, C.recule, E); u.xp += 1; return E; } if (debout(c)) { if (C.pousse) { c.ct -= 25; pousser(B, c, Math.sign(x - u.x), Math.sign(y - u.y), E); } if (C.ralentit) { c.et.cloue = 1; E.push({ e: "mot", u: c.id, t: "Ralenti" }); } if (P.appui) { const v = U(B, P.appui); tourne(v, c.x, c.y); E.push({ e: "mot", u: v.id, t: "Ensemble !" }, { e: "coup", u: v.id, x: c.x, y: c.y, cap: "frappe" }); frapper(B, v, c, "frappe", E, .5); souvenir(B, "ensemble", u.fid, v.fid); } } apres(B, u, c, E, cap); return E;
+}
+function reculer(B, u, n, E) { // un cavalier léger s'éloigne après avoir tiré
+  const enn = B.unites.filter(v => debout(v) && !amis(v.camp, u.camp)), loin = (x, y) => Math.min(...enn.map(e => Math.abs(e.x - x) + Math.abs(e.y - y))), sv = u.mov, cl = u.et.cloue; if (!enn.length) return; u.mov = n; u.et.cloue = 0; const R = atteignables(B, u); u.mov = sv; u.et.cloue = cl; let b = null, bs = loin(u.x, u.y); for (const r of R.values()) if (libre(B, r.x, r.y, u) && !T(B, r.x, r.y).feu && loin(r.x, r.y) > bs) { b = r; bs = loin(r.x, r.y); } if (!b) return;
+  const c = cheminVers(R, b.x, b.y); if (!c || c.length < 2) return; u.x = b.x; u.y = b.y; u.bouge = true; E.push({ e: "marche", u: u.id, ch: c, dir: u.dir });
 }
 function apres(B, u, c, E, cap) { // riposte
   if (!debout(c) || !debout(u) || TYPES[u.type].tir || TYPES[c.type].tir || c.type === "infi" || c.type === "pele") return; const t = TYPES[c.type], d = dist(u, c); if (d > t.por[1] || c.x !== u.x && c.y !== u.y || Math.abs(T(B, u.x, u.y).z - T(B, c.x, c.y).z) > 3) return; const co = cotes(u, c); if (co === "dos") return; const tenait = c.et.tenir; if (!tenait && (co !== "face" || rnd(B) > .45)) return; c.et.tenir = 0; tourne(c, u.x, u.y); E.push({ e: "coup", u: c.id, x: u.x, y: u.y, cap: "frappe", riposte: 1 }); frapper(B, c, u, "frappe", E, tenait ? .95 : .65);
 }
-function pousser(B, c, i, j, E) { if (!debout(c)) return; const x = c.x + i, y = c.y + j, t = T(B, x, y); if (!t || t.a && BLOQUE.has(t.a) || t.eau === 2 || !libre(B, x, y, c)) return; const z0 = T(B, c.x, c.y).z; if (t.z > z0 + 1) return; c.x = x; c.y = y; const ch = z0 - t.z; E.push({ e: "pousse", u: c.id, x, y }); if (ch > 2) { const d = ch * 3; E.push({ e: "touche", u: c.id, d, pv: Math.max(0, c.pv - d) }); blesser(B, null, c, d, E); } }
+function pousser(B, c, i, j, E) { if (!debout(c) || TYPES[c.type].machine) return; const x = c.x + i, y = c.y + j, t = T(B, x, y); if (!t || t.a && BLOQUE.has(t.a) || t.eau === 2 || !libre(B, x, y, c)) return; const z0 = T(B, c.x, c.y).z; if (t.z > z0 + 1) return; c.x = x; c.y = y; const ch = z0 - t.z; E.push({ e: "pousse", u: c.id, x, y }); if (ch > 2) { const d = ch * 3; E.push({ e: "touche", u: c.id, d, pv: Math.max(0, c.pv - d) }); blesser(B, null, c, d, E); } }
 
 // ---------- tours ----------
 export function suivant(B) { // avance le temps jusqu'au prochain à jouer ; renvoie des évènements

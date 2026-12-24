@@ -1,0 +1,9 @@
+// les combats d'un récit joués par l'ordinateur des deux côtés : node test/recit-combat.js christ salado 60 [chevalier] ['{"l":2}']
+import fs from "fs"; import * as M from "../../js/moteur.js"; import * as RC from "../../js/recits.js"; import * as K from "../../js/combat.js"; import "../../js/recits-liste.js";
+M.charger(JSON.parse(fs.readFileSync(new URL("../../data/carte.json", import.meta.url)))); const [, , id, cb, N = 60, diff = "chevalier", x = "{}", avant = ""] = process.argv, r = { victoire: 0, defaite: 0, autre: 0, manches: 0 };
+for (let k = 0; k < +N; k++) {
+  const R = RC.neuf(id, null, diff, k * 7919 + 3), T = RC.RECITS[id]; let g = 0; while (!R.fini && g++ < 4000) { if (R.file[0]?.combat === cb) break; if (R.file.length) { const e = R.file[0]; if (e.rap) RC.passer(R); else if (e.combat) RC.deleguer(R); else { const L = RC.choix(R, e), ok = L.map((c, i) => c.off ? -1 : i).filter(i => i >= 0); RC.choisir(R, ok[Math.floor(Math.random() * ok.length)]); } continue; } T.entre?.(R); if (R.file.length) continue; T.tour(R); }
+  const e = R.file[0]; if (e?.combat !== cb) { r.autre++; continue; } const F = RC.dispo(R).slice(0, RC.COMBATS[cb].max || 4), B = RC.lancer(R, cb, { ...e.x, ...JSON.parse(x) }, F), pos = new Set(B.unites.map(u => u.x + "," + u.y)); if (pos.size !== B.unites.length) throw new Error("superposition"); for (const u of B.unites) { const c = K.T(B, u.x, u.y); if (c.eau === 2 || K.BLOQUE.has(c.a)) throw new Error(u.nom + " mal placé " + u.x + "," + u.y); }
+  K.commencer(B); let q = 0; while (!B.fini && q++ < 4000) { K.suivant(B); if (B.fini) break; const u = K.U(B, B.actif); if (!u) continue; K.jouerAuto(B, u); } r[B.fini] = (r[B.fini] || 0) + 1; r.manches += B.manche; RC.conclure(R);
+}
+r.manches = +(r.manches / N).toFixed(1); console.log(id, cb, diff, x, r);

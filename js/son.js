@@ -15,6 +15,7 @@ function couper(s = 1.4) { const c = cours; cours = null; if (!c) return; c.g.ga
 export async function musique(n) { // fondu d'un thème à l'autre ; null : silence
   voulu = n; if (!pret) return; if (!n || !reglages.m) return couper(); if (cours?.n === n) return; let b; try { b = await charger(n); } catch { return; } if (voulu !== n || cours?.n === n) return; couper(1.6); const s = ac.createBufferSource(), g = ac.createGain(), L = durees[n]; s.buffer = b; if (L) { s.loop = true; s.loopStart = .2; s.loopEnd = .2 + L; } g.gain.value = 0; s.connect(g); g.connect(gM); s.start(0, L ? .2 : 0); g.gain.setTargetAtTime(1, T(), L ? .55 : .03); cours = { n, s, g }; if (!L) s.onended = () => { if (cours?.s === s) cours = null; };
 }
+export const themeCarte = S => S?.proces ? "proces" : S?.tour >= 276 && !S.recit ? "acre" : "route"; // la carte change de musique quand Jérusalem est perdue, en 1188
 export function jingle(n, apres) { musique(n).then(() => { }); setTimeout(() => { if (voulu === n) musique(apres); }, 6800); }
 
 // ---------- bruitages ----------

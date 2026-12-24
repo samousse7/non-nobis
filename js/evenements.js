@@ -5,6 +5,7 @@ import { PROV, maitre, souverain, creerFrere, maisons, estOr, estOc, ami, hommes
 import { PROCES } from "./evenements3.js";
 import { SUITE, CHRONIQUE2, saison2 } from "./evenements2.js";
 import { SIECLE, CHRONIQUE3 } from "./evenements4.js";
+import { HISTOIRES } from "./histoires.js";
 import { devoir, risque, accuser, GAGES } from "./dettes.js";
 export { saison2 };
 
@@ -466,4 +467,4 @@ EVENEMENTS.partage = {
 };
 
 export const CHRONIQUE = ["champ", "gue", "naplouse", "anjou", "captif", "libere", "tyr", "champagne", "craon", "ambassade", "zengi", "eloge", "damas29", "barcelone", "foulques", "batailleur", "bagras", "hopital", "seisme", "barres", "monzon", "edesse", "edessetient", "verfeil", "vezelay", "nur", "cadmos", "pretroi", "siege48", "inab", "gaza", "adieu", ...CHRONIQUE2, ...CHRONIQUE3];
-Object.assign(EVENEMENTS, SUITE, PROCES, SIECLE);
+Object.assign(EVENEMENTS, SUITE, PROCES, SIECLE, HISTOIRES);

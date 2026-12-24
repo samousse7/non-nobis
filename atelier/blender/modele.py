@@ -153,6 +153,16 @@ def casque(c, style, incl=0, coul=None):
         if style == 'calotte':
             tour(lisser([(.05, R, R*.97), (.13, R*.99, R*.95), (.22, R*.8, R*.77), (.29, R*.42, R*.4), (.315, .012, .012)]), C['fer'](), 36); [tube([V(R*1.015*math.cos(q)*f, R*.985*math.sin(q)*f, z) for f, z in ((1, .06), (.985, .14), (.8, .225), (.42, .295), (.02, .32))], .013, C['bronze'](), 6) for q in (0, math.pi/2, math.pi, -math.pi/2)]; tour([(.04, R*1.04, R*1.0), (.1, R*1.035, R*.995)], C['bronze'](), 36)
         if style == 'maille': boule((0, 0, .01), (R*1.03, R*1.01, R*1.08), C['maille'](), garde=lambda x, y, z: not (x > .52 and -.72 < z < .5))
+        if style == 'heaume':  # le grand heaume à dessus plat, fente et croix de laiton
+            tour([(-.235, R*1.02, R*.98), (-.2, R*1.09, R*1.05), (.05, R*1.13, R*1.09), (.2, R*1.05, R*1.01), (.265, R*.93, R*.89), (.275, .012, .012)], C['fer'](), 40); tour([(.028, R*1.15, R*1.11), (.05, R*1.15, R*1.11)], C['noir'](), 40, -56, 56); boite((R*1.15, 0, .0), (.42, .034, .03), C['or_'](), axe=(.04, 0, 1), haut=(1, 0, 0)); [tour([(z, R*1.155, R*1.115), (z+.022, R*1.155, R*1.115)], C['or_'](), 40, -60, 60) for z in (.008, .056)]
+            [boule((R*1.1*math.cos(q), R*1.06*math.sin(q), -.12-.03*(i % 2)), .011, C['noir'](), seg=6) for i, q in enumerate((.25, .4, .55, -.25, -.4, -.55))]
+        if style == 'bacinet':  # le bacinet pointu et sa barbière de mailles
+            tour([(-.06, R*1.05, R*1.01), (.02, R*1.055, R*1.01), (.105, R*1.05, R*1.0)], C['fer'](), 40, 40, 320); tour(lisser([(.1, R*1.05, R*1.0), (.2, R*.86, R*.82), (.3, R*.42, R*.4), (.37, .012, .012)]), C['fer'](), 40); tour(lisser([(-.03, R*1.07, R*1.03), (-.16, R*1.12, R*1.1), (-.27, R*1.4, R*1.38)]), C['maille'](), 44, 38, 322, epais=.014); tour([(.09, R*1.07, R*1.02), (.115, R*1.05, R*1.0)], C['or_'](), 40)
+        if style == 'mongol':  # calotte de fer à haute pointe, touffe de crin, bord de fourrure, couvre-nuque de cuir
+            tour(lisser([(.06, R*1.0, R*.96), (.15, R*.95, R*.91), (.24, R*.58, R*.55), (.29, .05, .05), (.4, .014, .014)]), C['fer'](), 36); tube(lisser([(0, 0, .4), (-.03, 0, .46), (-.12, .01, .4), (-.15, .02, .3)]), [.02]*4+[.032]*6+[.026]*4+[.01]*2, tissu('#7e1d22'), 8); tour(lisser([(.05, R*1.05, R*1.01), (-.1, R*1.12, R*1.1), (-.22, R*1.3, R*1.26)]), C['cuir']('#6b3b24'), 40, 62, 298, epais=.02)
+            [boule((R*1.05*math.cos(q), R*1.02*math.sin(q), .07+.008*math.sin(9*q)), (.052, .052, .04), tissu('#6d5138', '#3f2d1f'), seg=8) for q in np.linspace(0, 2*math.pi, 23)[:-1]]
+        if style == 'bahri':  # casque cannelé des mamelouks du sultan, nasal et mailles
+            tour(lisser([(.05, R*1.02, R*.98), (.15, R*.97, R*.93), (.25, R*.66, R*.63), (.33, R*.3, R*.28), (.41, .012, .012)]), C['acier'](), 60, pli=lambda a, z, t: .03*(1-t)*math.sin(a*14)); tour([(.04, R*1.07, R*1.03), (.09, R*1.07, R*1.03)], C['or_'](), 40); tour(lisser([(.05, R*1.06, R*1.02), (-.09, R*1.13, R*1.09), (-.24, R*1.32, R*1.28)]), C['maille'](), 44, 50, 310, epais=.015); boite((R*1.16, 0, 0), (.21, .03, .02), C['or_'](), axe=(-.22, 0, 1), haut=(1, 0, 0)); tube([(0, 0, .4), (0, 0, .5)], [.012, .004], C['or_'](), 6)
         if style == 'turban':
             boule((0, 0, .09), (R*.9, R*.9, R*.85), tissu(coul[1])); 
             for i in range(4): a = i*.9; tube([V(R*1.0*math.cos(t), R*.98*math.sin(t), .085+.035*i+.03*math.sin(t+a)) for t in np.linspace(0, 2*math.pi, 25)], .042-.004*i, tissu(coul[0], coul[0]), 10, bouts=False)
@@ -188,11 +198,12 @@ def perso(s, p):
         tour(lisser([(bas, (.255+L)*J, .245+L), (bas+.12, .232*J, .215), (.56, .205, .18), (.66, .185, .158), (.8, .205, .17), (.92, .195, .175), (1.0, .12, .12), (1.04, .085, .085)]), s['tunique'], pli=derr(plis(9, s.get('pl', .045))), epais=.012, dec=lambda z: (J-1.1)*.16*max(0, min(1, (.62-z)/.2)))
         if s.get('surcot'): tour(lisser([(s.get('ourlet2', .24), (.275+L)*J, .262+L), (.42, .245*J, .23), (.57, .213, .19), (.66, .195, .168), (.8, .214, .18), (.93, .2, .172), (1.0, .125, .125)]), s['surcot'], pli=derr(plis(11, .05)), epais=.012, dec=lambda z: (J-1.1)*.16*max(0, min(1, (.62-z)/.2)))
         if s.get('lames'):
-            for i in range(6): z = .52+i*.07; r = .218-.012*i+.02*max(0, i-2); tour([(z, r+.018, r*.88+.018), (z+.075, r+.006, r*.88+.006)], C['bronze'](), 40)
+            for i in range(6): z = .52+i*.07; r = .218-.012*i+.02*max(0, i-2); tour([(z, r+.018, r*.88+.018), (z+.075, r+.006, r*.88+.006)], s.get('lamec') or C['bronze'](), 40)
         if not s.get('surcot'): tour([(.6, .2, .173), (.655, .197, .17)], s.get('ceinture', C['cuir']()), 32)
         if s.get('camail', 0): tour(lisser([(.9, .235, .225), (.97, .19, .185), (1.04, .125, .125), (1.1, .12, .12)]), s['camail'], 36, epais=.01)
         if s.get('croix'): 
-            croix3d((.222, 0, .81), .17, .05, tissu('#fbfbf8') if s.get('blanche') else None)
+            croix3d((.222, 0, .81), .17, .05, C['noir']() if s.get('noire') else tissu('#fbfbf8') if s.get('blanche') else None)
+            if s.get('christ'): croix3d((.236, 0, .81), .13, .017, tissu('#fbfbf8'))
     epD, epG = T((0, -.215, .93)), T((0, .215, .93)); mD, mG = V(p['md']), V(p['mg']); 
     for ep, mn, sg in ((epD, mD, -1), (epG, mG, 1)):
         c, h = ik(ep, mn, .235, .235, p.get('coude', (-.5, sg*.8, -.5))); tube(lisser([ep, c, h], 4), [.09]*2+[.078]*3+[.064]*4, s['manches'], 14); boule(h, .056, s.get('gants', C['peau'](s.get('peau', '#e6b48a'))), seg=14); boule(ep, .096, s['manches'], seg=16)
@@ -203,7 +214,8 @@ def perso(s, p):
         with pose_m(haut): e_ = .028 if s.get('lames') else 0; tour(lisser([(fin, .33+vole*.12, .33), (.4, .29+vole*.06, .3), (.65, .24+e_, .265+e_), (.85, .225+e_, .262+e_), (.97, .165+e_, .2+e_), (1.03, .115, .13)]), s['cape'], 56, 62, 298, pli=lambda a, z, t: (.075*(1-t))*math.sin(a*8+1), dec=lambda z: -vole*.28*max(0, 1-z), epais=.014); boule((.105, 0, 1.0), .026, C['or_'](), seg=10)
         if s.get('croixcape'):
             with pose_m(haut):
-                croix3d((-.268-vole*.13, 0, .62), .24, .065, tissu('#fbfbf8') if s.get('blanche') else None)
+                croix3d((-.268-vole*.13, 0, .62), .24, .065, C['noir']() if s.get('noire') else tissu('#fbfbf8') if s.get('blanche') else None)
+                if s.get('christ'): croix3d((-.284-vole*.13, 0, .62), .19, .02, tissu('#fbfbf8'))
     ct = T((.012, 0, 1.21)); inc = p.get('lean', 0)*.3+p.get('nuque', 0)-.1
     if s.get('couches'):  # les frères : chaque pièce de la tête est rendue à part, le jeu les assemble
         LAY['ct'] = (M[-1] @ Vector(ct))[:]; LAY['peau'] = tete2(ct, dict(barbe='rasee', cheveux='aucun', poil='brun'), inc); n0 = len(OBJS)
@@ -214,7 +226,9 @@ def perso(s, p):
         LAY['tout'] = OBJS[n0:]
     else: tete2(ct, s['vis'], inc) if s.get('vis') else tete(ct, s.get('peau', '#e6b48a'), s.get('barbe', '#4a2f1c'), s.get('bl', 0), incl=inc); 
     for c in ([] if s.get('couches') else s['coiffe']): casque(ct, c, inc, s.get('ct'))
-    if s.get('ecu'): f = V(p.get('face', (.9, .45, 0))); ecu(mG+nrm(f)*.05, f, p.get('eh', (0, 0, 1)), s['ecu'], rond=s.get('rond', False), l=.44 if s.get('rond') else .37)
+    if s.get('adarga'):  # le bouclier de cuir à deux lobes des cavaliers de Grenade
+        f = nrm(V(p.get('face', (.9, .45, 0)))); lat = nrm(np.cross(V(0, 0, 1), f)); [ecu(mG+f*(.05+.012*(g > 0))+lat*g*.082, f, (0, 0, 1), s['ecu'], rond=True, l=.36) for g in (-1, 1)]
+    elif s.get('ecu'): f = V(p.get('face', (.9, .45, 0))); ecu(mG+nrm(f)*.05, f, p.get('eh', (0, 0, 1)), s['ecu'], rond=s.get('rond', False), l=.44 if s.get('rond') else .37)
     a = s.get('arme'); d = p['d']
     if a == 'epee': epee(mD, d)
     if a == 'sabre': epee(mD, d, .7, 1)

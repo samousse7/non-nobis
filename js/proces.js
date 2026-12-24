@@ -2,6 +2,7 @@
 // Actes : 1 l'année d'avant, 2 la nuit, 3 les cellules, 4 les rois et le pape, 5 le concile, 6 l'île.
 import * as M from "./moteur.js";
 import * as Det from "./dettes.js";
+import * as His from "./histoires.js";
 import { T, HISTORIQUES } from "./donnees.js";
 import { GENS, ROYP, FRANCE, T1, T4, CHEFS, QUESTIONS, PIECES, NIDS, POSTES } from "./proces-donnees.js";
 
@@ -51,7 +52,7 @@ export function heritage(S0) { // ce qu'une partie menée jusqu'en 1187, ou jusq
   if (!S0) return { ...SEUL }; const so = Det.soupcon(S0), dr = Det.du(S0, "roi"), en = Det.envie(S0, "roi"), or = Math.max(0, S0.or.or) + S0.or.oc, ap = {}, rel = (r, k = .22) => Math.round((S0.rel[r] || 0) * k), reg = (k, n) => S0.regions[k] ? 6 + Math.min(n, Object.keys(S0.prov).filter(i => S0.prov[i].maison && M.estEu(i)).length / 4) : -5;
   ap.angleterre = rel("angleterre") + reg("angleterre", 6); ap.aragon = rel("barcelone") + reg("iberie", 5); ap.portugal = rel("portugal") + reg("iberie", 5); ap.castille = rel("leon") + reg("iberie", 3); ap.empire = rel("empire") + reg("empire", 6); ap.italie = reg("italie", 7) + Math.round((S0.faveur - 50) * .1); ap.chypre = Math.round((S0.prestige - 50) * .25);
   const passe = Object.keys(S0.dossier || {}).sort((a, b) => Det.poidsAccus(S0, b) - Det.poidsAccus(S0, a)).slice(0, 3).map(k => ({ k, an: M.annee(S0, S0.dossier[k].t) }));
-  return { roi: borne(50 + en * .22 + dr / 45 - (S0.rel.roi || 0) * .08, 38, 76), pape: borne(30 + S0.faveur * .13 + S0.prestige * .06, 24, 54), vent: borne(16 + so * .5, 14, 62), espoir: borne(34 + S0.cohesion * .3, 30, 66), paris: Math.round(borne(420 + or * .22, 420, 900) / 10) * 10, appuis: ap, passe, suite: { an: M.annee(S0), acre: M.ami(S0.prov.acr.r), regnes: S0.regnes.length, jer: M.ami(S0.prov.jer.r), hattin: S0.flags.hattin || "", dette: Math.round(dr), ch: M.hommes(S0).ch, maisons: M.maisons(S0).length, soupcon: Math.round(so) } };
+  return { roi: borne(50 + en * .22 + dr / 45 - (S0.rel.roi || 0) * .08, 38, 76), pape: borne(30 + S0.faveur * .13 + S0.prestige * .06, 24, 54), vent: borne(16 + so * .5, 14, 62), espoir: borne(34 + S0.cohesion * .3, 30, 66), paris: Math.round(borne(420 + or * .22, 420, 900) / 10) * 10, appuis: ap, passe, suite: { an: M.annee(S0), acre: M.ami(S0.prov.acr.r), regnes: S0.regnes.length, jer: M.ami(S0.prov.jer.r), hattin: S0.flags.hattin || "", dette: Math.round(dr), ch: M.hommes(S0).ch, maisons: M.maisons(S0).length, soupcon: Math.round(so), fils: His.pourProces(S0) } };
 }
 export function depart(S0, diff = "chevalier", graine) {
   const S = M.nouvelle(graine), H = heritage(S0); for (const id in S.freres) delete S.freres[id]; S.nf = 0; S.file = []; S.menaces = []; S.sieges = []; S.convois = []; S.journal = []; S.desseins = []; S.desseinsChoix = null; S.regnes = []; S.vus = {}; S.codex = {}; S.faits = {}; S.offices = {}; S.voyage = 0; S.lieu = "oc"; S.diff = diff; S.priv = { regle: true, omne: true, milites: true, militia: true, croix: true }; S.doctrines = { c1: 1, p1: 1, t1: 1 }; S.xpGuerre = 12;
@@ -79,7 +80,8 @@ export function dire(S, txt, ton = "") { M.noter(S, txt, ton); }
 function dater(S, q, t) { const P = S.proces; P.quand = q; S.tour = t; }
 export function entrerTour(S) {
   const P = S.proces, L = P.acte === 1 ? T1 : T4, [q, t, e] = L[P.i]; dater(S, q, t); if (t >= T(1307, 1) && S.souverains.angleterre === "Édouard Ier") { S.souverains.angleterre = S.souverains.aquitaine = "Édouard II"; if (P.i > 4) dire(S, "Édouard Ier est mort. Son fils Édouard II lui succède en Angleterre."); }
-  S.ordres = ordresP(S); M.declencher(S, e); if (e === "p_memoire" && !S.vus.p_autier) M.declencher(S, "p_autier");
+  S.ordres = ordresP(S); M.declencher(S, e); if (e === "p_memoire" && !S.vus.p_autier) M.declencher(S, "p_autier"); if (e === "p_poitiers" && P.suite?.fils && !S.vus.p_papiers) M.declencher(S, "p_papiers");
+  if (e === "p_commission" && P.suite?.fils?.page === "cache" && !S.vus.p_page) M.declencher(S, "p_page");
 }
 export const ordresP = S => { const P = S.proces; if (P.acte === 1) return P.i >= T1.length - 1 ? 0 : 3; if (P.acte === 4) return P.i >= T4.length - 1 ? 0 : Math.min(4, 2 + (orateur(S) ? 1 : 0) + (dehors(S).filter(c => !GENS[c].ici).length >= 2 ? 1 : 0)); return 0; };
 export function finTourP(S) {

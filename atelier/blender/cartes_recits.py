@@ -178,6 +178,46 @@ def ouest():
         with s.lieu(k, 0.141): bourg(g, 5, A if g < 16 else T); donjon(1.9, .5, 1, 2.7, P2) if g % 2 else tour_r(1.9, .5, .7, 2.6, P2)
     x, y, z, r = s.L['rochelle']; [bateau(x - .62 + a, y - .28 + b, .05 * e, an) for a, b, e, an in ((0, 0, 1.0, 30), (-.36, -.3, 1.15, 200), (-.1, -.62, .9, 100))]
     return s, ('#e9e2d2', '#c6cfd8', '#8ea9cc')
+def portugal():
+    tage = [([[-4.9, 39.75], [-5.6, 39.76], [-6.3, 39.73], [-7.0, 39.67], [-7.55, 39.65], [-7.9, 39.53], [-8.2, 39.48], [-8.45, 39.44], [-8.62, 39.28], [-8.85, 39.02], [-9.0, 38.85]], 3), ([[-8.41, 39.75], [-8.41, 39.6], [-8.36, 39.48]], 7), ([[-7.2, 40.5], [-7.6, 40.55], [-8.0, 40.3], [-8.43, 40.2], [-8.8, 40.14]], 6), ([[-5.75, 36.32], [-5.95, 36.27], [-6.09, 36.27]], 7)]
+    s = Pays('portugal', equi(-8.1, 39.1, 230), (-20, 0), (1330, 1080), 60, .8, .74, 7, tage)
+    V = dict(tomar=(-8.41, 39.64, .58), lisbonne=(-9.09, 38.75, .55), santarem=(-8.69, 39.25, .34), soure=(-8.72, 40.14, .4), pombal=(-8.68, 39.86, .38), almourol=(-8.18, 39.42, .36), branco=(-7.49, 39.84, .42), idanha=(-7.1, 40.08, .4), montalvao=(-7.5, 39.55, .36), evora=(-7.9, 38.57, .4), avis=(-7.89, 39.05, .32), marim=(-7.44, 37.27, .5), coimbra=(-8.36, 40.25, .42), porto=(-8.52, 41.13, .42), salamanque=(-5.66, 40.94, .42), seville=(-5.98, 37.4, .5), alcantara=(-6.88, 39.72, .34))
+    s.poser_lieux({k: (*v, .06 if k in ('tomar', 'branco', 'idanha') else 0) for k, v in V.items()}); s.peindre('midi'); s.maillage()
+    s.planter(60000, .585, (('R', '#6f8648', '#566b3b', 4), ('R', '#84904e', '#66713d', 3), ('P', '#54703f', '#40582f', 2)), (.06, .1), lambda lo, la, m: -.05 + .12 * lis((la - 39.6) / 1.5) + .1 * lis((m - 350) / 300) - .1 * lis((lo + 6.4) / 1.2) - .5 * lis((m - 1700) / 300))
+    P, P2, CH, T, A, BO = P_(); e = .15; D = lambda: drapeau(2.1, -.6, 5.2)
+    with s.lieu('tomar', .19): rempart(9, 3.3, 2.8, 1.5, P, .5); tour([(0, 1.25, 1.25), (3.2, 1.25, 1.25), (3.2, 1.4, 1.4), (3.5, 1.4, 1.4), (3.5, .05, .05)], P, 16).matrix_world = M[-1] @ Matrix.Translation(Vector((.9, .3, 0))); donjon(-1.5, .5, 1.2, 3.6, P2); maisons(random.Random(2), 4, 1.7, 2.3, T, .8); drapeau(-1.5, .5, 7.2)
+    with s.lieu('lisbonne', .185): cite(4, 3.3, 14, T, CH); donjon(1.4, 1.4, 1.1, 3.4, P2)
+    with s.lieu('marim', .18): rempart(8, 2.9, 2.4, 1.5, CH, .55); donjon(.2, .5, 1.5, 3, CH); maisons(random.Random(5), 5, 1.5, 2.1, T, .8); D()
+    for k in ('branco', 'idanha', 'almourol', 'pombal', 'soure'):
+        with s.lieu(k, .155): rempart(7, 2.4, 2.1, 1.3, P2, .5); donjon(0, .4, 1.2, 3.1, P2); maisons(random.Random(len(k)), 3, 1.3, 1.7, T, .7); D()
+    with s.lieu('montalvao', .145): bourg(6, 5); donjon(1.8, .5, .9, 2.4, P2)
+    for k, g in (('santarem', 11), ('avis', 12), ('alcantara', 14)):
+        with s.lieu(k, .135): cite(g, 2.4, 6)
+    for k, g, tr in (('evora', 5, 2), ('coimbra', 6, 1), ('porto', 7, 2), ('salamanque', 8, 2)):
+        with s.lieu(k, .15): cathedrale(0, .5, .72, P2, T, 0, tr); rempart(8, 2.9, 2.4, 1.2, P, .5); maisons(random.Random(g), 7, 1.6, 2.3, T, .8)
+    with s.lieu('seville', .165): cite(21, 3.2, 11, T, matiere('brique', '#d2a270', '#b07e50', 2, .4, brique=1.6)); tour_c(1.3, .9, .95, 5.4, P, cr=False)
+    x, y, z, r = s.L['lisbonne']; [bateau(x + a, y + b, .05 * q, an) for a, b, q, an in ((-.5, -.62, 1.1, 30), (-1.0, -.35, 1, 200))]; bateau(*s.ou(-9.9, 37.3), .075, 200); bateau(*s.ou(-10.3, 40.3), .072, 170)
+    return s, ('#efe3c8', '#cfd9e2', '#94b4da')
+def guinee():
+    s = Pays('guinee', equi(-14, 27, 46), (-75, 0), (1330, 1190), 60, .62, .72, 4, iles=[(-16.95, 32.75, .2), (-25.5, 37.8, .15), (-28.2, 38.55, .12), (-28.7, 38.45, .1), (-25.1, 36.95, .1), (-17.9, 28.65, .13), (-23.6, 15.1, .16), (-24.3, 16.6, .13)], plus=[([[-13.2, 13.4], [-12.4, 14.7], [-13.4, 16.1], [-15.2, 16.65], [-16.3, 16.3]], 4)])
+    il = ((s.lo < -13) & (s.la > 27) & (s.la < 29.6)) | (s.lo < -22) | ((s.lo < -16) & (s.la > 32) & (s.la < 33.5)); s.H = np.where(il & (s.terre > .5), np.minimum(s.H, .16 + .1 * np.tanh(s.H)), s.H)
+    s.poser_lieux(dict(lisbonne=(-9.05, 38.78, .32, 0), tomar=(-8.3, 39.75, .3, 0), sagres=(-8.82, 37.18, .28, 0), ceuta=(-5.4, 35.75, .28, 0), tanger=(-5.95, 35.55, .26, 0), madere=(-16.95, 32.75, .24, 0), acores=(-25.5, 37.8, .17, 0), canaries=(-15.6, 27.9, .2, 0), fes=(-5.0, 34.03, .32, 0), safi=(-9.05, 32.2, .28, 0), noun=(-10.6, 28.65, .24, 0), bojador=(-14.25, 26.1, .3, 0), oro=(-15.5, 23.7, .26, 0), arguin=(-16.1, 20.4, .28, 0), capvert=(-17.0, 14.75, .28, 0)))
+    st = Pays.peindre
+    st(s, 'midi'); la = s.la + 1.6 * (s.fbm(.9, 4, 210) - .5); f1, f2 = s.fbm(.7, 4, 211), s.fbm(3.2, 3, 212); T_ = s.terre > .5; dune = .5 + .5 * np.sin(s.GX * 13 + s.GY * 5 + 5 * f1); sab = mel(mel(C('#d9b478'), C('#c4925c'), lis((f1 - .42) / .2)), C('#e6cb96'), dune * .3 * lis((f2 - .4) / .2)); d = lis((31.6 - la) / 2.4) * lis((la - 15.6) / 2.2) * lis((2300 - s.m) / 600); s.col = np.where((T_ & (s.W < .5))[..., None], mel(s.col, sab, d * .95), s.col); sah = lis((17.4 - la) / 2.2); s.col = np.where((T_ & (s.W < .5))[..., None], mel(s.col, C('#a3a052'), sah * .6), s.col); s.maillage()
+    s.planter(60000, .57, (('R', '#6f8648', '#566b3b', 4), ('R', '#84904e', '#66713d', 3), ('P', '#54703f', '#40582f', 1.5)), (.05, .085), lambda lo, la, m: np.where((la < 32) & (la > 16.2), -9., .02 + .1 * lis((m - 500) / 400)) - .5 * lis((m - 2100) / 300))
+    P, P2, CH, T, A, BO = P_(); D = lambda: drapeau(2.1, -.6, 5.2); BR = matiere('brique', '#cf9a66', '#a9744a', 2, .4, brique=1.6)
+    with s.lieu('lisbonne', .105): cite(4, 3.3, 14, T, CH)
+    with s.lieu('tomar', .1): rempart(9, 3.0, 2.6, 1.5, P, .5); tour([(0, 1.25, 1.25), (3.2, 1.25, 1.25), (3.2, 1.4, 1.4), (3.5, 1.4, 1.4), (3.5, .05, .05)], P, 16).matrix_world = M[-1] @ Matrix.Translation(Vector((.4, .3, 0))); drapeau(-1.6, .4, 5.6)
+    with s.lieu('sagres', .1): eglise(0, .4, .9, CH, T); maisons(random.Random(3), 4, 1.6, 2.3, T, .8); D()
+    with s.lieu('ceuta', .1): cite(7, 2.7, 9, None, CH); D()
+    with s.lieu('tanger', .092): cite(9, 2.6, 9, CH, BR)
+    with s.lieu('fes', .11): cite(10, 3.1, 13, matiere('vert', '#4f7d5a', '#3a6245', 5, .5), BR); tour_c(1.2, .9, .9, 4.6, BR, cr=False)
+    with s.lieu('safi', .092): cite(11, 2.4, 7, CH, BR)
+    with s.lieu('madere', .078): bourg(6, 5)
+    with s.lieu('arguin', .092): maisons(random.Random(8), 6, .3, 2.2, CH, .85); [deco_('tente', x, y, 0, q, a) for x, y, q, a in ((-2.2, .6, 1.5, 20), (2.1, .9, 1.4, -20))]
+    with s.lieu('capvert', .092): [tour([(0, .62, .62), (.7, .6, .6), (.72, .86, .86), (1.7, .04, .04)], matiere('chaume', '#b89a5a', '#8a6f3a', 6, .7), 12).__setattr__('matrix_world', M[-1] @ Matrix.Translation(Vector((x, y, 0)))) for x, y in ((-1.6, .4), (0, 1.1), (1.5, .3), (-.4, -.9), (1, -1.0))]
+    [boule((x + r_.uniform(-.12, .5), y + r_.uniform(-.3, .26), .0), (r_.uniform(.03, .09), .022, .018), mat('ecume', '#f3f7f4', .7), seg=7) for x, y in (s.ou(-15.0, 26.35),) for r_ in (random.Random(3),) for _ in range(70)]; bateau(*s.ou(-19.5, 35.2), .06, 200); bateau(*s.ou(-22.5, 30.4), .055, 170)
+    return s, ('#efe1c4', '#cfd9e2', '#94b4da')
 def bateau(x, y, e, a, voile='#f4efe2', croix=False, ferlee=False):
     with pose_m(Matrix.Translation(Vector((x, y, -.05)))): Sc.le_bateau(0, 0, e, a, voile, croix, ferlee, 0)
 def mer():
@@ -221,7 +261,7 @@ def vider():
     VT.clear(); FIG.clear(); OBJS.clear(); MATS.clear(); Sc.modele.IDM = None; M[:] = [Matrix.Identity(4)]
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     for d in (bpy.data.meshes, bpy.data.materials, bpy.data.hair_curves, bpy.data.lights, bpy.data.worlds, bpy.data.cameras): [d.remove(x) for x in list(d) if not x.users]
-CARTES = dict(midi=midi, ouest=ouest, mer=mer, baie_automne=lambda: baie('automne'), baie_hiver=lambda: baie('hiver'))
+CARTES = dict(portugal=portugal, guinee=guinee, midi=midi, ouest=ouest, mer=mer, baie_automne=lambda: baie('automne'), baie_hiver=lambda: baie('hiver'))
 def carte(nom):
     t = time.time(); vider(); s, c3 = CARTES[nom](); ciel(*c3, .62); soleil_(-58, 33, 4.8, '#ffe4b8' if nom != 'baie_hiver' else '#ffe9d0', 1); c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = max(s.LX, s.LY); c.clip_end = 400; o = bpy.data.objects.new('c', c); sc = bpy.context.scene; sc.collection.objects.link(o); sc.camera = o; o.location = (0, -60 * CF, 60 * SF); o.rotation_euler = (math.pi / 2 - PHI, 0, 0)
     l = 960 if Q else 2300; regler(l, round(l * s.LY / s.LX), 14 if Q else 36); f = f'/tmp/spr/carte_{nom}'; sc.render.filepath = f + '.png'; bpy.ops.render.render(write_still=True); im = cv2.imread(f + '.png').astype(np.float32) / 255; g = cv2.GaussianBlur(im, (0, 0), 1.2); im = np.clip(im + (im - g) * .3, 0, 1); hs = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); hs[..., 1] = np.clip(hs[..., 1] * 1.08, 0, 1); im = (cv2.cvtColor(hs, cv2.COLOR_HSV2BGR).clip(0, 1) * 255).astype(np.uint8); cv2.imwrite(f + '_f.png', im)

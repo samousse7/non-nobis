@@ -36,6 +36,16 @@ STYLES={
  'carg':lambda:st(tunique=C['maille'](),manches=MAN(),camail=C['maille'](),coiffe=['maille','nasal'],surcot=tissu('#e2ad33','#c08c1c'),cape=tissu('#ab2230','#861823'),arme='epee',ecu=pals,ourlet=.26,ourlet2=.3,barbe='#2a1c16',bl=.4,ceinture=C['cuir']()),
  'hosp':lambda:st(tunique=C['maille'](),manches=MAN(),camail=C['maille'](),coiffe=['maille','nasal'],surcot=tissu('#2a2834','#1c1a24'),cape=tissu('#262430','#181620'),arme='epee',ecu=lambda u,t:0 if (abs(u)<.16 or abs(t-.4)<.075) else 1,ourlet=.26,ourlet2=.3,barbe='#6b4526',bl=.4,croix=1,croixcape=1,blanche=1),
  'roi':lambda:st(tunique=C['maille'](),manches=MAN(),camail=C['maille'](),coiffe=['couronne'],surcot=tissu('#f0ede2','#d8d3c2'),cape=tissu('#b01f33','#8a1425'),arme='epee',ecu=lambda u,t:4 if (abs(u)<.16 or abs(t-.4)<.075) else 0,ourlet=.26,ourlet2=.3,barbe='#a8762f',bl=0,ceinture=C['or_']()),
+ # le siècle d'Acre : Teutoniques, Mongols, mamelouks du sultan
+ 'teut':lambda:st(tunique=C['maille'](),manches=MAN(),camail=C['maille'](),coiffe=['heaume'],surcot=tissu('#eeeef0','#d6dae4'),cape=tissu('#f2f3f6','#d8dce8'),arme='epee',ecu=lambda u,t:1 if (abs(u)<.17 or abs(t-.4)<.08) else 0,ourlet=.26,ourlet2=.3,barbe='#5a3a22',bl=.4,croix=1,croixcape=1,noire=1),
+ 'cteu':lambda:{**STYLES['teut'](),'arme':'lance','ll':1.9,'fanion':['#fbfbf8','#1a1824','#fbfbf8'],'ourlet':.36,'ourlet2':.4},
+ 'mong':lambda:st(tunique=tissu('#34597f','#24425f'),manches=tissu('#8a5a34','#6d4425'),lames=1,lamec=C['cuir']('#8d4a2a'),coiffe=['mongol'],jambes=tissu('#5a4a3a','#463829'),arme='arc',ourlet=.36,barbe='#1d1614',peau='#c98f62',ceinture=C['rouge']()),
+ 'bahr':lambda:st(tunique=tissu('#e2b21f','#bd8f12'),manches=C['maille'](),lames=1,lamec=mat('lam','#aab2c0',.6,.35,.35,50,'#5d6678'),coiffe=['bahri'],cape=tissu('#7c1f2c','#5d1420'),jambes=tissu('#7e2038','#651629'),arme='masse',ecu=lambda u,t:6 if math.hypot(u,(2*t-1))>.8 else 1 if abs(math.hypot(u*1.15,(2*t-1))-.36)<.13 or math.hypot(u+.42,(2*t-1)+.34)<.17 else 4,rond=True,ourlet=.28,barbe='#1d1614',peau='#c98f62'),
+ # après le Temple : l'Ordre du Christ, les cavaliers de Grenade
+ 'chri':lambda:st(tunique=C['maille'](),manches=mat('plate','#c4cbd8',.7,.3),camail=C['maille'](),coiffe=['bacinet'],surcot=tissu('#f3f3f1','#dadde4'),cape=tissu('#f4f4f2','#dcdfe6'),jambes=mat('plate','#c4cbd8',.7,.3),gants=mat('plate','#c4cbd8',.7,.3),arme='epee',ecu=lambda u,t:0 if (abs(u)<.05 and abs(t-.42)<.25 or abs(t-.42)<.024 and abs(u)<.5) else 2 if (abs(u)<.17 and abs(t-.42)<.3 or abs(t-.42)<.085 and abs(u)<.62) else 0,ourlet=.32,ourlet2=.34,barbe='#5a3a22',bl=.3,croix=1,croixcape=1,christ=1),
+ 'cchr':lambda:{**STYLES['chri'](),'arme':'lance','ll':1.9,'fanion':['#c3122b','#fbfbf8'],'ourlet':.36,'ourlet2':.4},
+ 'gine':lambda:st(tunique=tissu('#b3262f','#8c1a22'),manches=tissu('#f0e6cc','#d9caa2'),coiffe=['turban'],ct=['#fbf7ea','#b3262f'],cape=tissu('#efe6cf','#d3c5a0'),jambes=tissu('#8a5a34','#6d4425'),arme='lance',ll=1.6,adarga=1,ecu=lambda u,t:6 if math.hypot(u,(2*t-1))>.86 else 4 if math.hypot(u,(2*t-1))<.24 else 7,ourlet=.36,barbe='#1d1614',peau='#c08a60',ceinture=C['or_']()),
+ 'mang':lambda:STYLES['fant'](),
  # les récits : routiers de 1209, croisés du Nord, bonshommes, matelots
  'riba':lambda:st(tunique=tissu('#7d6a4c','#5f4f37'),manches=tissu('#a08a66','#83704f'),coiffe=['turc'],ct=['#5b4632','#6d3b30'],jambes=tissu('#5b4a3c','#453729'),arme='masse',ourlet=.36,barbe='#3a2718',ceinture=C['cuir']()),
  'crus':lambda:st(tunique=C['maille'](),manches=MAN(),camail=C['maille'](),coiffe=['maille','nasal'],surcot=tissu('#a9adb8','#8c91a0'),cape=tissu('#5b2434','#431a27'),arme='epee',ecu=lambda u,t:2 if (abs(u)<.14 or abs(t-.42)<.07) else 8,ourlet=.26,ourlet2=.3,barbe='#6b4526',croix=1),
@@ -44,7 +54,7 @@ STYLES={
  'dame':lambda:st(tunique=tissu('#7a4238','#5f322a'),manches=tissu('#7a4238','#5f322a'),cape=tissu('#4a5a48','#374536'),coiffe=['voile'],ct=['#efe6d2'],jambes=tissu('#54463a'),arme='baton',ourlet=.08,barbe='#8a8078'),
  'mari':lambda:st(tunique=tissu('#4f6c86','#3b5369'),manches=tissu('#d8cfb8','#bfb499'),coiffe=['turc'],ct=['#8a2f2a','#8a2f2a'],jambes=tissu('#a08a64','#83704f'),arme='sabre',ourlet=.4,barbe='#3a2718',ceinture=tissu('#8a2f2a')),
 }
-MONTES={'mame':(('#d9d6cf','#b3aea4'),'#3a3236','#b87c12'),'cav0':(('#8a5a36','#6e4427'),'#2a1c14','#3a3644'),'cav1':(('#a3a8b4','#7d8494'),'#3b3e49','#f4f4f4'),'cav2':(('#a3a8b4','#7d8494'),'#3b3e49','#f4f4f4'),'turc':(('#6b3f24','#512c17'),'#1d1210','#d8a53c'),'tcop':(('#b98d58','#9d7342'),'#3a271a','#3a3644')}
+MONTES={'cteu':(('#4a3a34','#34261f'),'#15101a','#f4f4f4'),'mong':(('#c79a5c','#a87c42'),'#2a1c14','#8c2b2f'),'cchr':(('#7c4a2c','#5f361e'),'#22150f','#f4f4f4'),'gine':(('#c9c4b8','#a29c90'),'#5a5148','#b3262f'),'mame':(('#d9d6cf','#b3aea4'),'#3a3236','#b87c12'),'cav0':(('#8a5a36','#6e4427'),'#2a1c14','#3a3644'),'cav1':(('#a3a8b4','#7d8494'),'#3b3e49','#f4f4f4'),'cav2':(('#a3a8b4','#7d8494'),'#3b3e49','#f4f4f4'),'turc':(('#6b3f24','#512c17'),'#1d1210','#d8a53c'),'tcop':(('#b98d58','#9d7342'),'#3a271a','#3a3644')}
 PG,PD=(.03,.11,.05),(-.02,-.11,.05)
 DEF=dict(lean=0,twist=0,dz=0,vole=0,nuque=0,tire=0,av=.5,face=(1,-.28,.05),vise=(1,0,.05))
 def entre(a,b,k):
@@ -89,8 +99,32 @@ CHUTE={'k0':(-30,.14,.03),'k1':(-62,.36,.12),'k':(-86,.55,.2)}
 G_=dict(cheveux='aucun'); OR=dict(teint='mat',poil='noir',yeux='brun',**G_)
 VIS=dict(riba=dict(barbe='courte',poil='brun',teint='hale',**G_),crus=dict(barbe='pleine',poil='chatain',**G_),scru=dict(barbe='courte',poil='brun',**G_),parf=dict(barbe='longue',poil='gris',gris=.8,age=.8,cheveux='chauve'),dame=dict(barbe='rasee',poil='brun',age=.3,cheveux='aucun',teint='hale'),mari=dict(barbe='courte',poil='noir',teint='mat',**G_),serg=dict(barbe='courte',poil='chatain',**G_),arba=dict(barbe='pleine',poil='brun',teint='hale',**G_),pele=dict(barbe='longue',poil='gris',gris=.9,age=.9,cheveux='court'),fant=dict(barbe='courte',**OR),arch=dict(barbe='pointue',**{**OR,'teint':'brun'}),bedo=dict(barbe='pleine',**{**OR,'teint':'brun'}),ghul=dict(barbe='courte',**OR),emir=dict(barbe='pointue',**OR),turc=dict(barbe='naissante',**OR),tcop=dict(barbe='courte',poil='brun',teint='hale',**G_),sala=dict(barbe='courte',**OR),nura=dict(barbe='pointue',**{**OR,'teint':'fonce'}),zeng=dict(barbe='pleine',gris=.5,age=.7,**{**OR,'teint':'brun'}),mame=dict(barbe='courte',**OR),sroi=dict(barbe='naissante',poil='brun',**G_),aroi=dict(barbe='courte',poil='roux',**G_),croi=dict(barbe='naissante',poil='blond',**G_),arag=dict(barbe='pleine',poil='noir',teint='mat',**G_),carg=dict(barbe='pointue',poil='noir',teint='mat',**G_),hosp=dict(barbe='pleine',poil='chatain',**G_),roi=dict(barbe='courte',poil='blond',cheveux='court'),chev0=dict(barbe='pleine',poil='brun',**G_),infi=dict(barbe='pleine',poil='clair',cheveux='tonsure'))
 for k in('chev1','chev2','cav0','cav1','cav2'): VIS[k]=VIS['chev0']
+VIS.update(teut=dict(barbe='rasee',poil='blond',**G_),cteu=dict(barbe='rasee',poil='blond',**G_),mong=dict(barbe='naissante',**{**OR,'teint':'mat'}),bahr=dict(barbe='courte',**OR),chri=dict(barbe='courte',poil='brun',teint='hale',**G_),cchr=dict(barbe='courte',poil='brun',teint='hale',**G_),gine=dict(barbe='pointue',**OR),mang=dict(barbe='courte',**OR))
+def machine(frame):
+    """un mangonneau à contrepoids, son servant à côté ; la verge bascule vers l'avant (+X)"""
+    B=mat('poutre','#7d5230',0,.75,.25,18,'#59381f'); F=C['fer'](); f=frame; ang={'a0':-34,'a1':-40,'a2':8,'a3':62,'a4':74,'a5':52,'a6':4,'t0':-26,'t1':-20,'k0':-10,'k1':20,'k':28}.get(f,-32); mort=f in('k0','k1','k'); pen={'t0':-5,'t1':-9,'k0':10,'k1':17,'k':22}.get(f,0)
+    with pose_m(Matrix.Rotation(math.radians(pen),4,'X')@Matrix.Scale(.98,4)):
+        for g in(1,-1):
+            tube([(-.62,g*.3,.07),(.62,g*.3,.07)],.055,B,10)
+            if f!='k' or g>0: tube([(-.48,g*.3,.1),(0,g*.2,.98)],.045,B,10); tube([(.48,g*.3,.1),(0,g*.2,.98)],.045,B,10); tube([(-.27,g*.255,.5),(.27,g*.255,.5)],.032,B,8)
+            else: tube([(-.5,g*.34,.12),(.42,g*.55,.16)],.045,B,10); tube([(-.3,g*.5,.1),(.56,g*.36,.2)],.045,B,10)
+        [tube([(x,-.36,.07),(x,.36,.07)],.045,B,8) for x in(-.5,.5)]; haut_=.98 if f!='k' else .5; tube([(0,-.27,haut_),(0,.27,haut_)],.038,F,10)
+        a=math.radians(ang); d=V(-math.cos(a),0,math.sin(a)); o=V(0,0,haut_); L=lambda s:o+d*s  # d : du pivot vers la fronde, en arrière au repos
+        tube([L(-.38),L(1.02)],[.062,.034],B,10); [tour([(-.03,.075,.075),(.03,.075,.075)],F,16).__setattr__('matrix_world',M[-1]@Matrix.Translation(Vector(L(s)))@V_rot(d)) for s in(.12,.5)]
+        c=L(-.38); boite(c+V(0,0,-.2),(.3,.3,.3),B); [boite(c+V(0,0,-.2+z),(.05,.325,.325),F) for z in(-.12,.1)]; tube([c,c+V(0,0,-.05)],.03,F,8)
+        b=L(1.02)
+        if f in('r0','r1','r2','a0','a1','t0','t1') or f[0]=='m': tube([b,b+V(.16,0,-.09)],.01,tissu('#d8cba8'),6); boule(b+V(.2,0,-.1),.085,matiere_('pierre'),seg=12)
+        elif f=='a2': tube([b,b+V(-.24,0,-.12)],.01,tissu('#d8cba8'),6); boule(b+V(-.28,0,-.14),.085,matiere_('pierre'),seg=12)
+        elif not mort: tube([b,b+V(.2,0,.05)],.01,tissu('#d8cba8'),6)
+    if mort: return
+    with pose_m(Matrix.Translation(Vector((-.2,.62,0)))@Matrix.Rotation(-.5,4,'Z')@Matrix.Scale(.9,4)): s=STYLES['fant'](); s['vis']=VIS['fant']; [s.pop(q) for q in('arme','ecu')]; h=.12*(f in('a1','a2','a3')); perso(s,dict(pg=PG,pd=PD,md=(.3,-.12,.86+h),mg=(.3,.14,.9+h),d=(1,0,0),lean=.16-h,jupe=1.1))
+def V_rot(d): return Vector((0,0,1)).rotation_difference(Vector(d)).to_matrix().to_4x4()
+def matiere_(n): return mat(n,'#9a958c',0,.9,.5,14,'#6d6860')
 def monter(nom,frame,direction,**plus):
     """direction 0 : vers le bas à droite de l'écran, 1 : vers le haut à droite"""
+    if nom=='mang':
+        with pose_m(Matrix.Rotation(math.radians(90 if direction==0 else 180),4,'Z')): machine(frame)
+        return
     s=STYLES[nom](); s['vis']=VIS[nom]; s.update(plus); rz=Matrix.Rotation(math.radians(90 if direction==0 else 180),4,'Z')
     p=dict(poses(s['arme'],s.get('ecu'))[frame]); chute=frame in CHUTE
     if frame in('k','k1'): s.pop('arme',None)
@@ -108,7 +142,7 @@ def monter(nom,frame,direction,**plus):
             elif n[0]=='m': p.update(m0)
         p['monte']=1; p['twist']=p.get('twist',0)*.6; b=.035*abs(math.sin(ph)) if i>=0 else 0
         with pose_m(rz@ech):
-            cheval(robe,crin,C['cuir']('#3a2416') if nom not in('turc','mame') else C['rouge'](),ph,cab,tissu(tap)); 
+            cheval(robe,crin,C['cuir']('#3a2416') if nom not in('turc','mame','mong','gine') else C['rouge'](),ph,cab,tissu(tap)); 
             with pose_m(Matrix.Translation(Vector((-.02-cab*.25,0,.4+b+cab*.12)))@Matrix.Rotation(-cab*.5,4,'Y')): perso(s,p)
         return
     m=rz

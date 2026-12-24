@@ -65,7 +65,7 @@ def melodie(p,txt,t0,b,inst,g,pan=.5,rev=.4,oct_=0,leg=.96):
     t=t0
     for m in txt.replace('|',' ').split():
         n,d=m.split(':'); d=float(d)*b
-        if n!='r': x=inst(hz(n)*2**oct_,d*leg); p.pose(t+(rng.random()-.5)*.012,x,g*(.93+.14*rng.random()),pan,rev)
+        if n!='r': x=inst(hz(n)*2**oct_,d*leg); p.pose(t+(t>0)*(rng.random()-.5)*.012,x,g*(.93+.14*rng.random()),pan,rev)
         t+=d
     return t
 def ecrire(nom,y,boucle):
@@ -125,6 +125,46 @@ def proces():                              # les cellules : un plain-chant à vo
     M='D3:2 E3:1 F3:1|E3:2 D3:2|F3:1.5 G3:.5 F3:2|E3:4|D3:2 F3:1 G3:1|A3:3 G3:1|A3:1.5 G3:.5 F3:2|G3:2 E3:2|'; N='F3:2 E3:1 D3:1|D3:4|G3:2 F3:1 E3:1|C#3:4|D3:2 E3:1 F3:1|A3:2 F3:2|F3:1 E3:1 D3:1 F3:1|E3:4|'
     melodie(p,M,0,b,vc,.13,.42,.9); melodie(p,N,8*mes,b,vc,.12,.42,.9); melodie(p,'r:4|r:4|A4:2 Bb4:1 A4:1|G4:2 E4:2|D4:1 E4:1 F4:2|A4:3 F4:1|G4:1.5 F4:.5 E4:1 D4:1|E4:4|',8*mes,b,dk,.07,.62,.9)
     melodie(p,'Bb3:2 A3:1 G3:1|D4:3 C4:1|C#4:2 A3:2|E3:4|F3:2 G3:1 F3:1|G3:1 F3:1 E3:2|D3:4|r:4|',16*mes,b,vc,.13,.45,.9); return L,p.fini(rt=4.2)
+def ressac(p,L,g=.05):                    # la mer contre les murs : un souffle qui va et vient
+    x=filt(rng.normal(size=int(L*SR)),[120,1500],'bandpass'); tt=np.arange(len(x))/SR; n=max(1,round(L/9.2)); p.pose(0,x*(.18+.82*np.clip(np.sin(2*np.pi*n*tt/L),0,1)**1.6),g,.42,.3); x=np.roll(x,SR*3); p.pose(0,x*(.12+.88*np.clip(np.sin(2*np.pi*n*tt/L+2.4),0,1)**1.8),g*.7,.7,.3)
+def acre():                                # le siècle d'Acre : un luth sur les quais, à six temps, et le chœur de ceux qui ne rentreront pas
+    b=60/158; mes=6*b; L=48*mes; p=Piste(L); oud=lambda f,d:corde(f,d,1.15,1.5); dk=lambda f,d:hautbois(f,d,.3); vc=lambda f,d:choeur(f,d,'o',6)
+    A=('G','G','F','G','G','Bb','D','G'); B=('Bb','F','Bb','D','G','D','Eb','D'); C=('G','G','C','D','Eb','C','D','G'); fd=A+A+B+A+C+A; Q={'G':('D4','G4','Bb3'),'F':('C4','F4','A3'),'Bb':('F3','Bb3','D4'),'D':('A3','D4','F#4'),'Eb':('Bb3','Eb4','G3'),'C':('G3','C4','Eb4')}
+    ressac(p,L)
+    for i,r in enumerate(fd):
+        t=i*mes; f=hz(r+'2'); f=f if f>70 else f*2; C_=32<=i<40; a,h,m=(hz(x) for x in Q[r]); v=.55 if C_ else .8 if i<8 or i>=40 else 1
+        for k,(x,g) in enumerate(((f,.24),(a,.09),(h,.1),(m,.12),(a,.08),(h,.09))):
+            if C_ and k not in(0,3): continue
+            p.pose(t+k*b+rng.random()*.012,corde(x,b*.6,.95,1.3),g*v,.34+.05*k,.4)
+        if i%2==0: p.pose(t,vielle(hz('G2'),2*mes),.026,.4,.35)
+        if 8<=i<16 or 24<=i<32: p.pose(t,choeur(f,mes*.98,'u',5),.11,rev=.75); p.pose(t,choeur(f*1.5 if r!='Eb' else f*1.335,mes*.98,'u',4),.05,rev=.75)
+        if 16<=i<32:
+            for q,g in ((0,.5),(3,.34),(5,.2)): p.pose(t+q*b,tambour(66,.6,.35),g,.5,.25)
+            for q in (2,4): p.pose(t+q*b,tak(),.07,.68,.35)
+            [p.pose(t+q*b,grelots(),.02 if q%3 else .035,.26,.3) for q in range(6)]
+        if C_ and i%2==0: p.pose(t,cloche(hz('G3'),7),.07,.4,.85); p.pose(t,tambour(48,1.1),.45,.5,.4)
+    MA='G4:2 A4:1 Bb4:2 A4:1|G4:2 F4:1 D4:3|F4:2 G4:1 A4:2 F4:1|G4:5 F4:1|G4:2 A4:1 Bb4:2 C5:1|D5:3 C5:2 Bb4:1|A4:2 Bb4:1 A4:1 G4:1 F#4:1|G4:6|'; MB='D5:3 Eb5:2 D5:1|C5:2 Bb4:1 A4:3|Bb4:2 C5:1 D5:2 Bb4:1|A4:5 Bb4:1|G4:2 A4:1 Bb4:2 G4:1|F#4:2 G4:1 A4:3|G4:2 F#4:1 Eb4:2 F#4:1|D4:6|'; MC='G3:6|Bb3:4 A3:2|C4:6|D4:5 Eb4:1|Eb4:4 D4:2|C4:3 Bb3:3|A3:4 F#3:2|G3:6|'
+    s=8*mes; melodie(p,MA,0,b,oud,.27,.6,.45); melodie(p,MA,s,b,flute,.16,.56,.5); melodie(p,MA,s,b,oud,.1,.7,.4); melodie(p,MB,2*s,b,dk,.15,.45,.6); melodie(p,MB,2*s,b,oud,.12,.66,.4); melodie(p,MA,3*s,b,flute,.13,.6,.5,1); melodie(p,MA,3*s,b,vc,.12,rev=.8); melodie(p,MA,3*s,b,oud,.16,.7,.4)
+    melodie(p,MC,4*s,b,lambda f,d:choeur(f,d,'a',7),.2,rev=.9); melodie(p,MC,4*s,b,lambda f,d:choeur(f,d,'o',5),.09,rev=.9,oct_=-1); melodie(p,'r:6|r:6|G4:3 F4:3|D4:6|r:6|G4:3 Eb4:3|D4:4 C4:2|D4:6|',4*s,b,dk,.07,.62,.85); melodie(p,MA,5*s,b,oud,.22,.45,.6)
+    return L,p.fini(rt=3.2)
+def christ():                              # le Portugal et la mer : « Como poden per sas culpas », cantiga 166 d'Alphonse X, XIIIe siècle, arrangée ici
+    b=60/200; mes=6*b; L=64*mes; p=Piste(L); oud=lambda f,d:corde(f,d,1.2,1.5); ch=lambda f,d:hautbois(f,d,.75)
+    R=lambda fin:'F4:1 E4:1 D4:1 F4:2 G4:1|A4:2 A4:2 A4:1 A4:1|C5:1 B4:1 C5:1 D5:2 C5:.5 B4:.5|A4:2 A4:2 A4:1 G4:1|F4:1 E4:1 D4:1 F4:2 G4:1|A4:2 A4:2 A4:1 G4:1|F4:1 E4:1 D4:1 E4:1 D4:1 C4:1|D4:2 D4:2 '+fin+'|'
+    S='C5:1 B4:1 G4:1 A4:2 B4:1|C5:2 C5:2 C5:1 D5:1|C5:1 B4:1 G4:1 A4:2 B4:1|G4:2 G4:2 '; S=S+'C5:1 C5:1|'+S+'A4:1 G4:1|'; rf,st=('D','D','C','D','D','D','C','D'),('C','G','C','G','C','G','C','G'); fd=rf+(rf+st+rf)*2+rf; Q={'D':('A3','D4','A3'),'C':('G3','C4','E4'),'G':('D4','G3','B3')}
+    ressac(p,L,.06)
+    for i,r in enumerate(fd):
+        t=i*mes; f=hz(r+'2'); f=f if f>70 else f*2; plein=8<=i<56; a,h,m=(hz(x) for x in Q[r]); chn=i>=56
+        for q,x,g in ((0,f,.24),(2,h,.09),(3,a,.13),(5,h,.09)): p.pose(t+q*b,corde(x,b*.7,.95,1.2),g*(1 if plein else .75),.36+.05*q,.35)
+        if i%2==0: p.pose(t,vielle(hz('D3'),2*mes),.03,.35,.3); p.pose(t,vielle(hz('A2'),2*mes),.026,.62,.3)
+        if plein and i>=16:
+            for q,g in ((0,.52),(2,.2),(3,.38),(5,.22)): p.pose(t+q*b,tambour(70,.5,.4),g*(1 if i>=32 else .7),.5,.22)
+            p.pose(t+3*b,tak(),.1,.68,.3)
+        if 32<=i<56: [p.pose(t+q*b,grelots(),.035 if q%3==0 else .02,.28,.3) for q in range(6)]
+        if 24<=i<32 or i>=48: p.pose(t,choeur(f,mes*.98,'o',5),.1,rev=.75); p.pose(t,choeur(f*1.5,mes*.98,'u',4),.06,rev=.75)
+    s=8*mes; J='F4:1 F4:1'; melodie(p,R(J),0,b,oud,.28,.58,.45); melodie(p,R('C5:1 C5:1'),s,b,oud,.18,.66,.4); melodie(p,R('C5:1 C5:1'),s,b,flute,.13,.45,.5); melodie(p,S,2*s,b,ch,.085,.42,.45); melodie(p,S,2*s,b,oud,.12,.66,.4); melodie(p,R(J),3*s,b,lambda f,d:choeur(f,d,'a',7),.17,rev=.7); melodie(p,R(J),3*s,b,flute,.09,.6,.5,1)
+    melodie(p,R('C5:1 C5:1'),4*s,b,ch,.095,.42,.4); melodie(p,R('C5:1 C5:1'),4*s,b,flute,.09,.6,.4,1); melodie(p,S,5*s,b,flute,.15,.55,.45); melodie(p,S,5*s,b,oud,.16,.4,.4); melodie(p,R(J),6*s,b,lambda f,d:choeur(f,d,'a',7),.17,rev=.7); melodie(p,R(J),6*s,b,ch,.075,.4,.4); melodie(p,R('r:2'),7*s,b,lambda f,d:choeur(f,d,'o',5),.14,rev=.85); melodie(p,R('r:2'),7*s,b,oud,.12,.6,.5)
+    for i in (0,32,56): p.pose(i*mes,cloche(hz('D4'),6),.05,.5,.8)
+    return L,p.fini(rt=2.4)
 def victoire():
     L=7.5; p=Piste(L); t=0
     for n,d in (('D4',.32),('F4',.32),('G4',.32),('A4',1.0),('G4',.3),('A4',.3),('D5',2.6)): p.pose(t,choeur(hz(n),d,'a',6),.26,rev=.8); p.pose(t,hautbois(hz(n),d,.9),.07,.4,.5); t+=d
@@ -136,6 +176,6 @@ def defaite():
     for q in (0,1.0,2.0,3.0): p.pose(q,tambour(46,1.2),.6)
     p.pose(3.0,cloche(hz('D3'),5),.2,.5,.9); return L,p.fini(False)
 if __name__=='__main__':
-    os.makedirs(OUT,exist_ok=True); T={'route':route,'bataille':bataille,'cornes':cornes,'proces':proces,'victoire':victoire,'defaite':defaite}; f=f'{OUT}/son.json'; J=json.load(open(f)) if os.path.exists(f) else {}
-    for n in sys.argv[1:] or T: L,y=T[n](); bo=n in('route','bataille','cornes','proces'); ecrire(n,y,bo); J[n]=round(L,5) if bo else 0
+    os.makedirs(OUT,exist_ok=True); T={'route':route,'bataille':bataille,'cornes':cornes,'proces':proces,'acre':acre,'christ':christ,'victoire':victoire,'defaite':defaite}; f=f'{OUT}/son.json'; J=json.load(open(f)) if os.path.exists(f) else {}
+    for n in sys.argv[1:] or T: L,y=T[n](); bo=n in('route','bataille','cornes','proces','acre','christ'); ecrire(n,y,bo); J[n]=round(L,5) if bo else 0
     json.dump(J,open(f,'w'))

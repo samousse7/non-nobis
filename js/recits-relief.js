@@ -9,7 +9,7 @@ export const PICTO = {
 let toise = null; export const large = (t, f) => { try { toise ||= document.createElement("canvas").getContext("2d"); toise.font = `700 ${f}px Grenze, Georgia, serif`; return toise.measureText(t).width; } catch { return t.length * f * .48; } };
 export const legende = (L, haut) => `<p class="leg rzl${haut ? " haut" : ""}">${L.map(([k, t]) => `<span>${PICTO[k] ? `<svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true">${PICTO[k]}</svg>` : k}${t}</span>`).join("")}</p>`;
 export const trait = (c, tirets) => `<svg viewBox="0 0 26 10" width="26" height="10" aria-hidden="true"><path d="M2,5 H24" stroke="${N}" stroke-width="7" stroke-linecap="round"/><path d="M2,5 H24" stroke="${c}" stroke-width="3.8" stroke-linecap="round" ${tirets ? 'stroke-dasharray="4 6"' : ""}/></svg>`;
-const JET = { nef: [276, 274], ost: [230, 274], convoi: [239, 121] };
+const JET = { nef: [276, 274], nef_nue: [276, 274], ost: [230, 274], convoi: [239, 121] };
 /* D : {relief, vue:[x0,y0,x1,y1], lieux, routes, jetons, textes, legende, rayon}. Unités : celles de recits-cartes.js.
    lieux : {id, n, act, plaque, ic, note, barre:[valeur, max], point, on, fort ("or"|"rouge"|"vert"), r, xy}. */
 export function dessinRelief(D, W, H) {

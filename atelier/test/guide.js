@@ -13,4 +13,5 @@ v("tours avant octobre", T1.length - 1, 7); v("tours des rois", T4.length - 1, 1
 const Sie = await import(D + "js/siecle.js"); v("longues trêves", Sie.PLAGES.length, 9); const s4 = M.nouvelle(6, 1188); s4.file = []; v("départ 1188", M.annee(s4), 1188); v("route de la côte", Sie.route(s4), ["acr", "ces", "jaf", "tyr", "sid"]);
 { const p = Sie.PLAGES[0]; s4.tour = p.de; s4.annees = { id: p.id, cons: "recruter" }; v("recruter", Sie.facteurRec(s4), 1.5); s4.annees.cons = "amasser"; v("amasser", Sie.facteurOc(s4), 1.2); Sie.rompre(s4); v("trêve rompue, huit ans", (s4.flags.sainte - s4.tour) / 4, 8); }
 v("bilans", [1119 + (await import(D + "js/donnees.js")).ETAPE / 4, 1119 + (await import(D + "js/donnees.js")).ETAPE2 / 4], [1152, 1188]);
+{ const Del = await import(D + "js/delegation.js"), RC = await import(D + "js/recits.js"); await import(D + "js/recits-liste.js"); v("six récits", Object.keys(RC.RECITS).length, 6); v("domaines délégués", Object.keys(Del.DOMAINES).length, 4); const g = JSON.parse(JSON.stringify(K.CAPAS?.parthe || null)); v("tir parthe", !!g, true); }
 console.log(`${n - ko} chiffres justes sur ${n}`);

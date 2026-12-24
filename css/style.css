@@ -60,6 +60,8 @@ button.ligne{min-height:52px;padding:5px 8px;margin:0 -8px;width:calc(100% + 16p
 .puces{display:flex;flex-wrap:wrap;gap:6px}
 .portrait{flex:none;display:block}
 .caps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:14px;color:var(--gris)}.caps b{color:var(--encre);font-size:18px;margin-left:4px}
+.gens{display:flex;flex:none}.gens>*+*{margin-left:-14px}
+.inter{flex:none;width:52px;height:30px;border-radius:15px;background:#c9c5d2;position:relative;transition:background .15s}.inter::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,18,28,.4);transition:left .15s}.inter.on{background:var(--rouge)}.inter.on::after{left:25px}
 .sous{display:flex;gap:6px;overflow-x:auto}.sous button{flex:1;min-height:42px;border-radius:7px;background:var(--fond2);font-weight:600;padding:0 10px;white-space:nowrap}.sous button[aria-selected=true]{background:var(--encre);color:#fff}
 .entete{display:flex;align-items:flex-start;gap:8px}.entete>div{flex:1}.entete button{width:44px;height:44px;margin:-6px -8px 0 0;display:grid;place-items:center;border-radius:7px}
 .journal{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;font-size:16px}.journal span{color:var(--gris)}
@@ -194,4 +196,40 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 8px 
 @media(max-width:599px){#r-carte .rzl{left:5px;bottom:5px;gap:9px;font-size:13px;padding:1px 7px;border-width:1.5px}#r-carte .rzl svg{width:14px;height:14px}}
 #r-carte .razes .mer2{fill:#dff0fb;stroke:#123a58;stroke-width:3px;letter-spacing:.06em}#r-carte .rzl .lb{display:inline-block;width:26px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2f9a62,#d3a017 40%,#d9691c 68%,#c3122b)}
 #r-carte .leg.rzl.haut{bottom:auto;top:12px}@media(max-width:700px){#r-carte .leg.rzl.haut{top:6px}}
+#r-carte .rzl .lp{display:inline-block;width:16px;height:11px;border-radius:3px;border:1.6px solid var(--encre)}
 #r-carte .rzl .lb.pt{width:22px;height:11px;border-radius:6px;border:1.6px solid var(--encre)}
+
+/* chronique */
+.chron{background:#f3e8cb;color:#2a2018;padding:26px 30px 34px;font-size:1.02em;line-height:1.52;border-left:7px solid #b81028;border-right:7px solid #1b459f}
+.chron header{text-align:center;border-bottom:3px double #8a6a3a;padding-bottom:18px;margin-bottom:22px}
+.chron h1{font:600 34px/1.12 "Grenze Gotisch",Georgia,serif;margin:6px 0 8px;text-wrap:balance}
+.chron h2{font:600 29px/1.12 "Grenze Gotisch",Georgia,serif;margin:0 0 4px;color:#1a1410}
+.chron h3{font-weight:700;font-size:1.05em;margin:0}
+.chron .rub{color:#a5122a;margin:0;font-weight:600}
+.chron section{margin:0 0 34px}
+.chron figure{margin:0 0 16px;border:3px solid #14121c;border-radius:4px;overflow:hidden;background:#14121c}
+.chron figure img{display:block;width:100%;height:auto}
+.chron .tet{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.chron .tet.pt{align-items:flex-start;margin:0 0 16px}
+.chron .tet p{margin:2px 0}
+.chron .tet svg{flex:none}
+.chron .gens{display:flex;flex:none}
+.chron .gens>*+*{margin-left:-14px}
+.chron .deb{margin:0 0 14px}
+.chron .deb::after{content:"";display:block;clear:both}
+.chron .lettrine{float:left;font:600 58px/46px "Grenze Gotisch",Georgia,serif;color:#f6d56a;background:#1b459f;border:3px solid #14121c;border-radius:3px;padding:6px 9px 8px;margin:4px 11px 2px 0}
+.chron section:nth-of-type(even) .lettrine{background:#b81028}
+.chron .an{display:grid;grid-template-columns:62px 1fr;gap:4px 12px;margin:0 0 10px}
+.chron .an>b{color:#a5122a;font:600 21px/1.4 "Grenze Gotisch",Georgia,serif;overflow-wrap:anywhere}
+.chron .an p{margin:0 0 8px}
+.chron .mal b{color:#8c1526}
+.chron .bien b{color:#17573a}
+.chron aside{display:flex;gap:12px;align-items:center;margin:14px 0;padding:10px 14px;background:#ead9b0;border-left:5px solid #8a6a3a;font-style:italic}
+.chron aside p{margin:0}
+.chron .fin{margin:12px 0 0;font-weight:600;text-align:right}
+.chron .vide{font-style:italic;opacity:.75}
+.chron table{background:#fbf4e0;border-radius:4px}
+.chron footer{text-align:center;border-top:3px double #8a6a3a;padding-top:16px}
+@media(max-width:599px){.chron{padding:18px 15px 26px;border-left-width:4px;border-right-width:4px}.chron h1{font-size:28px}.chron h2{font-size:25px}.chron .an{grid-template-columns:50px 1fr;gap:4px 8px}.chron .an>b{font-size:18px}.chron aside{padding:10px}}
+/* fin chronique */
+#fenetre .barre{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--encre);padding:8px 10px}#fenetre .barre>button:last-child{width:44px;height:44px;color:#fff}#fenetre .barre .act{width:auto;flex:none;border:2px solid #f2cf57}

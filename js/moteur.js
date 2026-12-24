@@ -8,6 +8,8 @@ import * as Det from "./dettes.js";
 import * as Pro from "./provinces.js";
 import { appliquerP, caisse as caisseP } from "./proces.js";
 import * as Sie from "./siecle.js";
+import * as Del from "./delegation.js";
+import * as His from "./histoires.js";
 export { accuser } from "./dettes.js";
 
 export let CARTE = null, PROV = {};
@@ -62,13 +64,13 @@ export const palier = f => { const n = niveau(f); return [PALIERS[n - 1], PALIER
 export function memoire(S, f, txt) { f.mem ||= []; f.mem.push({ t: S.tour, txt }); if (f.mem.length > 7) f.mem.shift(); }
 export const valide = (S, f) => f.vif && !f.captif && !(f.blesse > S.tour);
 export function migrer(S) { S.doctrines ||= {}; S.xpGuerre ??= 0; S.attente ||= []; S.pref ||= "grandes"; for (const id in S.freres) { equiper(S.freres[id]); visage(S, S.freres[id]); } for (const s of S.sieges) s.mode ||= "assaut";
-  S.rivaux ||= {}; S.tetes ||= {}; S.sait ||= {}; S.envie ||= {}; S.dossier ||= {}; S.regions ||= {}; S.prisonniers ||= []; S.ententes ||= []; for (const r of HOSTILES) S.force[r] ??= ROYAUMES[r].f; for (const r in ROYAUMES) { S.rel[r] ??= ROYAUMES[r].rel ?? 0; if (ROYAUMES[r].f) S.force[r] ??= ROYAUMES[r].f; } for (const d of S.dettes) { d.id ??= S.nd = (S.nd || 0) + 1; d.gage ||= "parole"; }
+  S.rivaux ||= {}; S.tetes ||= {}; S.sait ||= {}; S.fils ||= []; S.secrets ||= []; S.envie ||= {}; S.dossier ||= {}; S.regions ||= {}; S.prisonniers ||= []; S.ententes ||= []; for (const r of HOSTILES) S.force[r] ??= ROYAUMES[r].f; for (const r in ROYAUMES) { S.rel[r] ??= ROYAUMES[r].rel ?? 0; if (ROYAUMES[r].f) S.force[r] ??= ROYAUMES[r].f; } for (const d of S.dettes) { d.id ??= S.nd = (S.nd || 0) + 1; d.gage ||= "parole"; }
   if (S.proces) return S; if (S.fini?.cause === "terme" && S.tour < FIN_TOUR) { delete S.fini; if (S.tour >= ETAPE2 && !(S.etape >= 2)) { S.etape = 2; S.file.push({ type: "etape", n: 2 }); } } if (!S.fini) Riv.majRivaux(S); return S; }
 export function frereHasard(S, terre) {
   const oc = Object.keys(TERRES), avec = oc.filter(i => S.prov[i]?.maison); terre ||= tire(S, avec.length && rnd(S) < .75 ? avec : oc);
   const pris = new Set(Object.values(S.freres).map(f => f.nom)); let nom, n = 0;
   do { nom = tire(S, PRENOMS) + " de " + tire(S, TERRES[terre]); } while (pris.has(nom) && n++ < 30);
-  nom = nom.replace(/ de ([AEIOUÉÈ])/, " d'$1").replace(" de Le ", " du ");
+  nom = nom.replace(/ de ([AEIOUÉÈ])/, " d'$1").replace(" de Le ", " du ").replace(" de Les ", " des ");
   const T = Object.keys(TRAITS), t1 = tire(S, T); let t2; do t2 = tire(S, T); while (t2 === t1 || TRAITS[t1].contre === t2);
   const v = () => Math.round(entre(S, 1.5, 5) + entre(S, .5, 3));
   return creerFrere(S, [nom, terre, annee(S) - entier(S, 21, 38), v(), v(), v(), v(), [t1, t2]]);
@@ -206,6 +208,8 @@ function depart1152(S) { // la situation du printemps 1152, telle que l'histoire
 }
 export const oui = msg => ({ ok: true, msg }), non = msg => ({ ok: false, msg });
 export function noter(S, txt, ton = "") { S.journal.push({ t: S.tour, txt, ton, ...(S.proces ? { q: S.proces.quand } : {}) }); if (S.journal.length > 420) S.journal.splice(0, 60); }
+// ce que la chronique illustrée retiendra (js/chronique.js) : les grandes scènes et ce que l'on y a décidé, les villes, les batailles
+export function annale(S, o) { if (S.demo || S.proces) return; const A = S.annales ||= []; A.push({ t: S.tour, ...o }); if (A.length > 340) { const i = A.findIndex(x => x.k === "v" ? !["jer", "acr", "asc", "ant"].includes(x.i) : x.k === "s" && !x.r); A.splice(i < 0 ? 0 : i, 1); } }
 export function ouvrirCodex(S, id) { if (id && !S.codex[id]) S.codex[id] = S.tour || .1; }
 export function appliquer(S, e) {
   if (!e) return; for (const k in e) { const v = e[k]; if (k === "proc") { appliquerP(S, v); continue; }
@@ -307,7 +311,7 @@ export const masse = v => v <= 80 ? v : 80 * Math.pow(v / 80, .55);
 export function rapportSiege(S, i, ch, se, roi) { const R0 = roi && aideRoi(S, i), L = [["Ost du Temple", masse(valeur(ch, se)) * bonusChef(S, chefGuerre(S))]]; if (R0) L.push(["Ost princier", R0.f]); if (S.croise) L.push(["Ost de " + S.croise.nom, S.croise.f]); return { a: L.reduce((x, y) => x + y[1], 0), d: defenseSiege(S, i), det: L }; }
 export function assiegeable(S, i) { return estOr(i) && !ami(S.prov[i].r) && S.prov[i].r !== "byzance" && PROV[i].vois.some(v => S.prov[v] && ami(S.prov[v].r)); }
 export function obtenirPriv(S, id) {
-  const p = PRIVILEGES.find(x => x.id === id); S.priv[id] = true; if (id === "regle") { S.reserve.ch += 8; S.reserve.se += 16; } S.faits[id] = S.tour; appliquer(S, { prestige: 6, cohesion: 5 }); noter(S, `L'Ordre obtient : ${p.n}.`, "bon"); ouvrirCodex(S, id === "omne" ? "omne" : id === "croix" ? "manteau" : id === "regle" ? "troyes" : "bulles");
+  const p = PRIVILEGES.find(x => x.id === id); S.priv[id] = true; if (id === "regle") { S.reserve.ch += 8; S.reserve.se += 16; } S.faits[id] = S.tour; annale(S, { k: "p", id }); appliquer(S, { prestige: 6, cohesion: 5 }); noter(S, `L'Ordre obtient : ${p.n}.`, "bon"); ouvrirCodex(S, id === "omne" ? "omne" : id === "croix" ? "manteau" : id === "regle" ? "troyes" : "bulles");
   S.file.push({ type: "rapport", titre: p.n, img: "clefs", ton: "bon", txt: `${p.d}${id === "regle" ? "\n\nHuit chevaliers et seize sergents prennent l'habit et attendent un navire." : ""}\n\nDans l'histoire : ${p.histTxt}.`, codex: id === "omne" ? "omne" : id === "croix" ? "manteau" : id === "regle" ? "troyes" : "bulles" });
 }
 
@@ -317,7 +321,7 @@ export function declencher(S, id, ctx) { const E = EVENEMENTS[id]; if (!E) throw
 export { rentrer, pertes, tirePoids };
 export function choixDispo(S, ev) { const E = EVENEMENTS[ev.id]; const L = E.choix(S, ev.ctx).map(c => { let bloque = null; const e = c.eff || {}; if (e.or < 0 && S.or.or + e.or < 0) bloque = "Pas assez d'or en Orient"; if (e.oc < 0 && S.or.oc + e.oc < 0) bloque = "Pas assez d'or en Occident"; if (e.proc?.or < 0 && caisseP(S) + e.proc.or < 0) bloque = `Il faut ${-e.proc.or} besants`; if (c.si === false) bloque = c.sinon || "Impossible"; return { ...c, bloque }; }); if (L.every(c => c.bloque)) L.push({ l: "Reconnaître que nous n'y pouvons rien", eff: { cohesion: -3, prestige: -1 }, bloque: null }); return L; }
 export function choisir(S, k) {
-  const ev = S.file[0], c = choixDispo(S, ev)[k]; if (!c || c.bloque) return null; S.file.shift(); S.raison = EVENEMENTS[ev.id].titre; appliquer(S, c.eff); const t = c.fx ? c.fx(S) : null; delete S.raison; if (c.note) noter(S, c.note, c.ton || "");
+  const ev = S.file[0], c = choixDispo(S, ev)[k]; if (!c || c.bloque) return null; S.file.shift(); S.raison = EVENEMENTS[ev.id].titre; appliquer(S, c.eff); const E = EVENEMENTS[ev.id], note = /^(avéré|débattu)$/.test(E.statut || "") || ev.id.startsWith("h_"), qui = note ? E.pers?.(S, ev.ctx)?.filter(i => S.freres[i]) : null; const t = c.fx ? c.fx(S) : null; delete S.raison; if (note) annale(S, { k: "s", id: ev.id, l: c.l, ...(typeof t === "string" && t.length < 460 ? { r: t } : {}), ...(qui?.length ? { p: qui } : {}) }); if (c.note) noter(S, c.note, c.ton || "");
   if (t) S.file.unshift({ type: "rapport", titre: EVENEMENTS[ev.id].titre, img: EVENEMENTS[ev.id].img, txt: t, suite: true }); return true;
 }
 
@@ -348,7 +352,7 @@ export function choisirDessein(S, id) { S.desseins.push({ id, t: S.tour, fait: f
 export const desseinCourant = S => S.desseins.find(d => !d.fait);
 
 // ---------- fin de saison ----------
-function voisinsHostiles(S, i) { return PROV[i].vois.filter(v => S.prov[v] && HOSTILES.includes(S.prov[v].r)); }
+export function voisinsHostiles(S, i) { return PROV[i].vois.filter(v => S.prov[v] && HOSTILES.includes(S.prov[v].r)); }
 function nouvellesMenaces(S) {
   S.menaces = []; const s = saison(S); if (s === 3 || S.tour < 2 || Sie.calme(S)) return; const sainte = Sie.sainte(S), max = S.tour < 20 ? 1 : S.tour < 70 ? 2 : S.tour < 100 ? 3 : S.tour < ETAPE2 ? 4 : S.tour < T(1261) && !sainte ? 2 : 3; 
   for (const h of [...melange(S, HOSTILES), ...(S.tour > ETAPE ? HOSTILES.filter(h => grandChef(S, h)) : [])]) { if (S.menaces.length >= max) break; const F = forceRoy(S, h) * essor(S), zen = grandChef(S, h); const cibles = []; for (const i in S.prov) if (estOr(i) && ami(S.prov[i].r) && !S.menaces.some(m => m.cible === i)) { const v = voisinsHostiles(S, i).filter(x => S.prov[x].r === h); if (v.length) cibles.push([i, v]); } if (!cibles.length) continue;
@@ -363,7 +367,7 @@ function pertes(S, g, taux) { const pr = chefGuerre(S)?.traits.includes("prudent
 function rentrer(S, sec) { // les secours retrouvent leur maison
   const tot = Object.values(sec.de).reduce((a, x) => a + x[0], 0) || 1, tos = Object.values(sec.de).reduce((a, x) => a + x[1], 0) || 1; let rc = sec.ch, rs = sec.se; const L = Object.keys(sec.de); L.forEach((p, k) => { const c = k === L.length - 1 ? rc : Math.min(rc, Math.round(sec.ch * sec.de[p][0] / tot)), s = k === L.length - 1 ? rs : Math.min(rs, Math.round(sec.se * sec.de[p][1] / tos)); rc -= c; rs -= s; const m = S.prov[p].maison || S.prov[plusGrande(S)]?.maison; if (m) { m.ch += c; m.se += s; } });
 }
-function changerMain(S, i, r) { const av = S.prov[i].r; S.prov[i].r = r; S.prov[i].rav = 3; if (!ami(r) && S.prov[i].maison) S.prov[i].maison = null; if (S.force[av]) S.force[av] = Math.max(12, S.force[av] - PROV[i].w * 1.6); if (S.force[r]) S.force[r] += PROV[i].w * 1.4; for (const [k, c] of [["tyr", "tyr"], ["asc", "ascalon"], ["ede", "edesse"], ["jer", "jerusalem"], ["acr", "acre"], ["ant", "antioche"], ["tri", "tripoli"], ["tor", "tortose"]]) if (i === k) S.faits[(ami(r) ? "prise_" : "perte_") + c] = S.tour; }
+function changerMain(S, i, r) { const av = S.prov[i].r; if (ami(av) !== ami(r) && estOr(i)) annale(S, { k: "v", i, g: ami(r) ? r === "temple" ? 2 : 1 : 0 }); S.prov[i].r = r; S.prov[i].rav = 3; if (!ami(r) && S.prov[i].maison) S.prov[i].maison = null; if (S.force[av]) S.force[av] = Math.max(12, S.force[av] - PROV[i].w * 1.6); if (S.force[r]) S.force[r] += PROV[i].w * 1.4; for (const [k, c] of [["tyr", "tyr"], ["asc", "ascalon"], ["ede", "edesse"], ["jer", "jerusalem"], ["acr", "acre"], ["ant", "antioche"], ["tri", "tripoli"], ["tor", "tortose"]]) if (i === k) S.faits[(ami(r) ? "prise_" : "perte_") + c] = S.tour; }
 export { changerMain };
 function risqueChef(S, f, p) { if (f && rnd(S) < p * (f.traits.includes("hardi") ? 1.6 : 1) * (f.traits.includes("prudent") ? .6 : 1)) mourir(S, f, "est tombé au combat"); }
 export function resoudreMenace(S, m, o = {}) {
@@ -399,7 +403,7 @@ function lointain(S) {
 }
 export function mettreEnAttente(S, quoi, x) { const id = S.na = (S.na || 0) + 1; const a = { id, quoi, x, ctx: contexte(S, quoi, x) }; S.attente.push(a); S.file.push({ type: "prep", a: id }); }
 export function finSaison(S) {
-  if (S.fini || S.file.length) return; const B = budget(S); const M = [...S.menaces]; S.menaces = []; S.attente = []; for (const m of M) if (jouable(S, "menace", m)) mettreEnAttente(S, "menace", m); else resoudreMenace(S, m); const G = S.sieges; S.sieges = []; for (const s of G) if (s.mode === "blocus") blocus(S, s); else if (jouable(S, "siege", s)) mettreEnAttente(S, "siege", s); else resoudreSiege(S, s);
+  if (S.fini || S.file.length) return; Del.agir(S); if (S.file.length) return; const B = budget(S); const M = [...S.menaces]; S.menaces = []; S.attente = []; for (const m of M) if (jouable(S, "menace", m)) mettreEnAttente(S, "menace", m); else resoudreMenace(S, m); const G = S.sieges; S.sieges = []; for (const s of G) if (s.mode === "blocus") blocus(S, s); else if (jouable(S, "siege", s)) mettreEnAttente(S, "siege", s); else resoudreSiege(S, s);
   S.or.or += B.or; S.or.oc += B.oc; Sie.lettreDeChange(S); if (S.or.or < 0) { S.dettesSolde = (S.dettesSolde || 0) + 1; appliquer(S, { cohesion: -4 }); for (const i of maisons(S, estOr)) { const m = S.prov[i].maison; m.se = Math.floor(m.se * .85); if (S.dettesSolde > 2) m.ch = Math.floor(m.ch * .94); } if (S.dettesSolde === 1) noter(S, "Les caisses d'Orient sont vides : des sergents s'en vont.", "mauvais"); } else S.dettesSolde = 0; if (S.or.oc < 0) S.or.oc = 0;
   const rec = recrutement(S); S.frac.ch += rec.ch * entre(S, .6, 1.4); S.frac.se += rec.se * entre(S, .6, 1.4); const nc = Math.floor(S.frac.ch), ns = Math.floor(S.frac.se); S.frac.ch -= nc; S.frac.se -= ns; S.reserve.ch += nc; S.reserve.se += ns; if (rnd(S) < S.prestige / 300 || hommes(S).ch < 6 && rnd(S) < .55) { const b = plusGrande(S); if (b) S.prov[b].maison.ch++; }
   // route et pèlerins
@@ -419,7 +423,7 @@ export function finSaison(S) {
   nouvellesMenaces(S); ligue(S); S.ordres = ordresMax(S);
   if (S.regulier && saison(S) < 2) { const riche = !S.vite || S.or.or > 160; const D = S.prov[S.regulier.dest]?.maison && estOr(S.regulier.dest) ? S.regulier.dest : plusGrande(S), or = Math.floor(S.or.oc * .8); if (D && (or >= 40 || riche && S.reserve.ch)) { const r = ACTIONS.passage(S, { or, ch: riche ? S.reserve.ch : 0, se: riche ? S.reserve.se : 0, dest: D }); if (r.ok) noter(S, `Le passage ${saison(S) ? "d'été" : "de printemps"} part pour ${PROV[D].ville} avec ${pl(or, "besant")}.`, ""); } } // chronique puis événement libre
   Sie.saison3(S); if (S.vite) { Sie.remplacer(S); if (S.annees) Sie.intendance(S); } for (const id of CHRONIQUE) if (!S.vus[id] && EVENEMENTS[id].quand(S)) { declencher(S, id); if (S.file.filter(x => x.type === "evt").length >= 2) break; }
-  if (!S.file.some(x => x.type === "evt" || x.type === "election") && S.tour > 4 && rnd(S) < (S.vite ? .035 : .42)) { const L = []; for (const id in EVENEMENTS) { const E = EVENEMENTS[id]; if (!E.poids || S.vus[id] && (E.unique || S.tour - S.vus[id] < (E.pause || 24))) continue; if (!E.quand || E.quand(S)) L.push([id, E.poids]); } if (L.length) declencher(S, tirePoids(S, L)); }
+  His.saison(S); if (!S.file.some(x => x.type === "evt" || x.type === "election") && S.tour > 4 && rnd(S) < (S.vite ? .035 : .42)) { const L = []; for (const id in EVENEMENTS) { const E = EVENEMENTS[id]; if (!E.poids || S.vus[id] && (E.unique || S.tour - S.vus[id] < (E.pause || 24))) continue; if (!E.quand || E.quand(S)) L.push([id, E.poids]); } if (L.length) declencher(S, tirePoids(S, L)); }
   Det.majDettes(S); if (S.tour >= ETAPE && !S.etape) { S.etape = 1; S.file.push({ type: "etape" }); } if (S.tour >= ETAPE2 && S.etape < 2 && !S.fini) { S.etape = 2; S.file.push({ type: "etape", n: 2 }); }
   const dc = desseinCourant(S); if (dc && avancement(S, dc.id)[0] >= DESSEINS[dc.id].but) { dc.fait = true; const D = DESSEINS[dc.id]; appliquer(S, D.r); noter(S, `Dessein accompli : ${D.n}.`, "bon"); S.file.push({ type: "rapport", titre: "Dessein accompli", img: "sceau", ton: "bon", txt: `${D.n}. Le chapitre rend grâce.`, eff: D.r }); const l = Object.keys(DESSEINS).filter(d => !(DESSEINS[d].des > S.tour) && !S.desseins.some(x => x.id === d) && avancement(S, d)[0] < DESSEINS[d].but); S.desseinsChoix = l.length ? melange(S, l).slice(0, 3) : null; }
   const h = hommes(S); S.vide = h.ch ? 0 : (S.vide || 0) + 1; if (S.vide > 4 && !S.fini) S.fini = { cause: "extinction" }; if (S.cohesion < 3 && !S.fini) S.fini = { cause: "schisme" }; if (!maisons(S).length && !S.fini) S.fini = { cause: "exil" }; if (S.tour >= FIN_TOUR && !S.fini) S.fini = { cause: "terme" };

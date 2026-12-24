@@ -27,6 +27,13 @@ Q = {
  'norrois': (('#6b7a86', '#7a6a55', '#9a8a70'), dict(age=.5, barbe='longue', poil='blond', cheveux='long', yeux='bleu', teint='rose')),
  'maire': (('#6e2a3a', '#3c3440', '#a07a3a'), dict(age=.58, barbe='courte', poil='brun', gris=.35, cheveux='court', yeux='noisette', gras=.5)),
  'moine': (('#8a8070', '#6f675a', '#8a8070'), dict(age=.88, barbe='longue', poil='gris', gris=.9, cheveux='tonsure', yeux='vert', teint='rose', gras=-.5)),
+ 'denis': (('#2f5a86', '#7a2232', '#d8b45c'), dict(age=.6, barbe='pleine', poil='chatain', gris=.35, cheveux='long', yeux='bleu', teint='hale', formes={'head/head-oval': .5})),
+ 'jean22': (('#efe9dc', '#a3202e', '#f1ead6'), dict(age=1.05, barbe='rasee', gris=.95, cheveux='tonsure', yeux='brun', teint='clair', gras=-.8, formes={'nose/nose-hump-incr': .8})),
+ 'afonso': (('#8c2430', '#31415f', '#c9a24c'), dict(age=.55, barbe='fourchue', poil='brun', gris=.3, cheveux='long', yeux='brun', teint='hale', formes={'eyebrows/eyebrows-angle-down': .8})),
+ 'henri': (NOIR, dict(age=.52, barbe='courte', poil='noir', gris=.2, cheveux='court', yeux='gris', teint='hale', gras=-.7, formes={'head/head-rectangular': .7, 'eyebrows/eyebrows-angle-down': .5})),
+ 'fernando': (('#4a4038', '#5b4a3a', '#6a5a48'), dict(age=.25, barbe='naissante', poil='chatain', cheveux='court', yeux='noisette', teint='clair', gras=-.9)),
+ 'duarte': (('#2c4a3c', '#3a2f28', '#c9a24c'), dict(age=.42, barbe='courte', poil='brun', cheveux='court', yeux='brun', teint='clair', gras=.1)),
+ 'adahu': (('#e9e0c8', '#2d4166', '#e9e0c8'), dict(age=.5, barbe='courte', poil='noir', gris=.15, cheveux='aucun', coiffe='voile:#2b3b62', yeux='brun', teint='brun', sang={'caucasian': .6, 'african': .4, 'asian': 0}, gras=-.4)),
  'matelot': (('#7d4b3a', '#4e4a50', '#5b6a78'), dict(age=.35, barbe='courte', poil='noir', cheveux='court', yeux='brun', teint='mat', formes={'nose/nose-hump-incr': 1.0})),
 }
 if __name__ == '__main__':

@@ -1,5 +1,17 @@
 // des joueurs automatiques, un par récit
 export const IA = {
+  christ: {
+    choix(R, e, L, ok) { const x = R.x, P = { lettre: 1, soure: 2, salamanque: 0, vasco: 0, enquete: 0, montesa: 2, bulle: 2, appel: 0, gil: 1, leiria: 0, adahu: 0, lagos: 1, spirituel: 0, sagres: 2 }; return ok.includes(P[e.ev]) ? P[e.ev] : null; },
+    agir(R, A, style) {
+      const x = R.x, D = () => R.eq.map(i => R.freres[i]).filter(f => f.vif && !(f.pris > R.i) && !(f.blesse > R.i)).sort((a, b) => b.D - a.D); let g = 0;
+      while ((R.ordres > 0 || x.voy) && g++ < 60) {
+        if (x.voy) { const cap = x.voy.n === 2 && !x.passe, lim = x.passe ? 5 : 3; if (style === "hasard" ? Math.random() < .4 && x.voy.n < lim : cap ? x.carte > 55 && x.peur < 45 : x.voy.n < (x.passe ? 5 : 2)) A.suivre(R, cap && (style !== "hasard" || Math.random() < .5) ? 1 : 0); else A.rentrer(R); if (R.file.length) return 1.5; continue; }
+        const d = D()[0]; if (style === "hasard") { const K = Object.keys(x.m), L = R.i > 12 ? [() => d && A.armer(R, d.id), () => A.pilotes(R), () => A.dessiner(R), () => A.planter(R), () => A.rentes(R)] : [() => A.garder(R, K[Math.floor(Math.random() * 7)]), () => d && A.roi(R, d.id), () => d && A.avignon(R, d.id), () => A.loger(R), () => A.rentes(R)]; L[Math.floor(Math.random() * L.length)](); continue; }
+        if (R.i > 12) { const q = d && x.or >= 15 && (x.essais % 2 === 0 || x.peur < 50) ? A.armer(R, d.id) : x.peur > 45 && x.or >= 6 ? A.pilotes(R) : x.carte < 70 && x.or >= 10 ? A.dessiner(R) : A.rentes(R); if (q?.non) A.rentes(R); continue; }
+        if (x.men && !x.m[x.men.k].g) { A.garder(R, x.men.k); continue; } if (R.i > 6) { A.exercer(R).non && A.rentes(R); continue; } if (x.or >= 20 && d && x.roi >= 40) A.avignon(R, d.id); else if (x.roi < 40 && d) A.roi(R, d.id); else A.rentes(R);
+      }
+    }, mesures: R => ({ avi: R.x.avi, roi: R.x.roi, freres: R.x.freres, or: R.x.or, maisons: Object.values(R.x.m).filter(m => m.t).length, passe: R.x.passe, moi: R.x.moi ? 1 : 0, essais: R.x.essais, noyes: R.x.noyes, mem: R.x.mem, peur: R.x.peur, carte: R.x.carte, salado: R.x.salado, tanger: R.x.tanger }),
+  },
   cathares: {
     agir(R, A, style) {
       const x = R.x, K = Object.keys(x.m); let g = 0; while (R.ordres > 0 && g++ < 9) { if (style === "hasard") { const L = [() => A.ouvrir(R), () => A.quete(R), () => A.service(R), () => { const k = K[Math.floor(Math.random() * 7)], f = R.eq.find(i => R.freres[i].vif); return A.passer(R, k, "catalogne", f); }]; L[Math.floor(Math.random() * L.length)](); continue; }

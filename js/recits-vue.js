@@ -24,7 +24,7 @@ function sauver() { if (!R) return; const b = boite(); b.p[R.recit] = R; ranger(
 
 // ---------- entrer, sortir ----------
 export function choixRecits() {
-  const L = Object.values(RC.RECITS); h.simple("Récits et légendes", `<p class="txt">Des chapitres courts, joués à part. Le premier suit l'histoire de près. Les autres prennent au mot des légendes nées après coup, et le disent.</p><div class="recits">${L.map(T => { const e = enCoursDe(T.id), f = faitDe(T.id); return `<button type="button" class="rec" data-a="r:lire:${T.id}"><img src="img/s/${T.scene}.webp" alt=""><span class="c"><b>${T.titre}</b><small>${T.an}. ${T.sous}</small><span class="puces"><span class="puce ${T.statut[0]}">${T.statut[1]}</span>${e ? `<span class="puce" style="background:var(--bleu)">En cours</span>` : f ? `<span class="puce" style="background:var(--bon)">${f.score} sur 100</span>` : `<span class="puce" style="background:var(--fond2);color:var(--encre)">${T.duree}</span>`}</span></span></button>`; }).join("")}</div>`, "Fermer");
+  const L = Object.values(RC.RECITS); h.simple("Récits et légendes", `<p class="txt">Des chapitres courts, joués à part. Ceux qui portent la mention Histoire suivent les sources de près. Les autres prennent au mot des légendes nées après coup, et le disent.</p><div class="recits">${L.map(T => { const e = enCoursDe(T.id), f = faitDe(T.id); return `<button type="button" class="rec" data-a="r:lire:${T.id}"><img src="img/s/${T.scene}.webp" alt=""><span class="c"><b>${T.titre}</b><small>${T.an}. ${T.sous}</small><span class="puces"><span class="puce ${T.statut[0]}">${T.statut[1]}</span>${e ? `<span class="puce" style="background:var(--bleu)">En cours</span>` : f ? `<span class="puce" style="background:var(--bon)">${f.score} sur 100</span>` : `<span class="puce" style="background:var(--fond2);color:var(--encre)">${T.duree}</span>`}</span></span></button>`; }).join("")}</div>`, "Fermer");
 }
 function lire(id) {
   const T = RC.RECITS[id], e = enCoursDe(id), her = T.apres_ ? faitDe(T.apres_)?.her : null, dep = T.apres_ && !her ? RC.RECITS[T.apres_] : null;
@@ -39,7 +39,7 @@ const STAT = { avere: "Fait avéré", debattu: "Débattu", legende: "Légende", 
 const tete = (scene, titre, ton = "", puces = "", port = "") => `<div class="tete vue ${ton}">${banniere(scene)}<div class="pied">${port}<div class="c"><h2>${esc(titre)}</h2>${puces ? `<div class="puces">${puces}</div>` : ""}</div></div></div>`;
 const visage_ = (p, t = 104) => !p ? "" : R.freres[p] ? portrait(R, R.freres[p], t) : portraitQ(p, RC.T(R).PERS?.[p] || "", t);
 const lienCodex = k => k && RC.T(R).CODEX[k] ? `<button type="button" class="note" style="text-align:left;text-decoration:underline;min-height:36px" data-a="r:codex:${k}">Ce que disent les sources</button>` : "";
-const FACHEUX = /retard|^alerte|^soupçon|^jour$|^semaine$|^h$/;
+const FACHEUX = /retard|^alerte|^soupçon|^Peur|^jour$|^semaine$|^h$/;
 const effets = L => (L || []).map(e => typeof e === "string" ? `<span>${esc(e)}</span>` : `<span class="${e[0] < 0 !== FACHEUX.test(e[1]) ? "neg" : "pos"}">${e[0] > 0 ? "+" : "−"}${nb(Math.abs(e[0]))} ${esc(e[1])}</span>`).join("");
 function page() {
   const e = R.file[0], T = RC.T(R); if (vueE !== e) { vueE = e; effet(e.combat ? "cor" : "parchemin"); }

@@ -10,7 +10,7 @@ export function attribuer(S, f) {
 }
 export const visage = (S, f) => f.vis && TRAITSV[f.vis] ? f.vis : attribuer(S, f);
 export function colonne(S, f) { const v = visage(S, f); if (v.startsWith("p_")) return ["pris", "mort"].includes(S.proces?.F[f.id]?.etat) ? 1 : 0; const an = 1119 + (f.vif ? S.tour : f.mort || 0) / 4 - f.ne; return an < 36 ? 0 : an < 54 ? 1 : 2; }
-export function habit(S, f) { if (S.proces?.F[f.id]?.etat === "pris") return "prison"; if (f.cle === "provins" || f.cle === "bologne") return "chapelain"; return S.priv.croix || S.proces || f.vis?.startsWith("p_") ? "croix" : S.priv.regle ? "regle" : "sec" + f.seed % 3; }
+export function habit(S, f) { if (S.proces?.F[f.id]?.etat === "pris") return "prison"; if (f.cle === "provins" || f.cle === "bologne") return "chapelain"; if (S.priv.christ) return "christ"; return S.priv.croix || S.proces || f.vis?.startsWith("p_") ? "croix" : S.priv.regle ? "regle" : "sec" + f.seed % 3; }
 export function prince(S, R) { const an = 1119 + S.tour / 4 - R.ne; if (PRINCES.includes(R.id)) return ["r_" + R.id, an > 54 ? 1 : 0, 2]; const ro = String(R.id).split(":")[1] || R.r; return [`r_${["fatimides", "damas", "alep", "mossoul", "ayyoub"].includes(ro) ? ro : "damas"}_${ro === "fatimides" && R.v?.[0] !== "casque" ? "turban" : R.v?.[0] || "turban"}_${melange(R.seed) % 2}`, 0, 1]; }
 
 // ---------- sur le champ de bataille ----------

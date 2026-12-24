@@ -1,6 +1,6 @@
 # Non nobis
 
-L'Ordre du Temple, de 1119 à 1187, puis le procès de 1306 à 1314. Un jeu de gestion historique au tour par tour, avec des batailles sur une grille en relief. En français, pensé pour iPad, jouable au navigateur.
+L'Ordre du Temple, de 1119 à 1187, puis le procès de 1306 à 1314. Et cinq récits à part : les cathares, la flotte de La Rochelle, la traversée vers l'Amérique, Oak Island et Rennes-le-Château. Un jeu de gestion historique au tour par tour, avec des batailles sur une grille en relief. En français, pensé pour iPad, jouable au navigateur.
 
 **Jouer : https://samousse7.github.io/non-nobis/**
 
@@ -10,7 +10,7 @@ La partie reste sur l'appareil. Pour en changer, copiez la sauvegarde depuis le 
 
 ## Ce qui est vrai, ce qui ne l'est pas
 
-Chaque événement porte sa mention : avéré, débattu, légende ou fiction. Le codex donne les sources. Les visages des personnages sont inventés, comme leurs qualités chiffrées.
+Chaque événement porte sa mention : avéré, débattu, légende ou fiction. Le codex donne les sources. Le récit sur les cathares suit l'histoire de près. Les quatre autres jouent avec des légendes modernes et le disent à chaque page : aucune preuve ne relie les templiers à l'Amérique, à Oak Island ou à Rennes-le-Château. Les visages des personnages sont inventés, comme leurs qualités chiffrées.
 
 ## Dans le dépôt
 

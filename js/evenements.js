@@ -1,6 +1,6 @@
 // Événements. "statut" dit d'où vient la scène : avéré, débattu, légende, ou fiction.
 // quand(S) : condition. poids : événement libre tiré au hasard. eff : effets appliqués et affichés au joueur.
-import { HISTORIQUES, ROYAUMES, enProv, aVille, laVille } from "./donnees.js";
+import { T, HISTORIQUES, ROYAUMES, enProv, aVille, laVille } from "./donnees.js";
 import { PROV, maitre, souverain, creerFrere, maisons, estOr, estOc, ami, hommes, hommesOrient, vivants, val, op, lier, posteDe, tire, rnd, entre, entier, creerMenace, changerMain, plusGrande, noter, obtenirPriv, abdiquer, appliquer, nomRoyaume, repOccident, accueil, saison, declencher, mettreEnAttente, niveau, valeur, mourir, libererPoste, securite, nommer } from "./moteur.js";
 import { PROCES } from "./evenements3.js";
 import { SUITE, CHRONIQUE2, saison2 } from "./evenements2.js";
@@ -201,6 +201,14 @@ export const EVENEMENTS = {
       { l: "Ouvrir nos maisons et nos coffres", eff: { oc: -70, rel: { roi: 22 }, faveur: 10, prestige: 5 }, fx: S => { S.flags.croisade = S.tour; } },
       { l: "Demander la croix rouge en échange", si: S.priv.croix || S.faveur >= 45, sinon: "Il faut 45 de faveur", eff: { rel: { roi: 8 } }, d: S.priv.croix ? "" : "Le pape accorde la croix sur le manteau", fx: S => { S.flags.croisade = S.tour; if (!S.priv.croix) obtenirPriv(S, "croix"); } },
       { l: "Promettre des guides, rien de plus", eff: { rel: { roi: -8 }, cohesion: 4, faveur: -5 }, fx: S => { S.flags.croisade = S.tour; } }],
+  },
+  verfeil: {
+    titre: "On claque des portes au nez de Bernard", img: "clefs", statut: "avéré", codex: "verfeil", quand: S => S.tour >= T(1145, 1) && S.tour <= T(1147, 3),
+    texte: S => `Bernard de Clairvaux, qui a écrit l'éloge du Temple, est descendu à Toulouse. Là-bas, dit-il, les églises sont sans fidèles et les fidèles sans prêtres. On lui a parlé de tisserands qui prêchent en langue d'oc et refusent le serment.\n\nÀ Verfeil, les chevaliers ont frappé sur leurs portes pour couvrir sa voix. Il a secoué la poussière de ses souliers et maudit le bourg. ${S.prov.toul?.maison ? "Nos frères de Toulouse demandent" : "Nos quêteurs du Midi demandent"} ce qu'ils doivent répondre à leurs voisins.`,
+    choix: () => [
+      { l: "Accompagner l'abbé et prêcher avec lui", eff: { faveur: 7, lien: { toul: -9, car: -7 } } },
+      { l: "Le Temple garde les routes, pas les consciences", eff: { lien: { toul: 9, car: 7 }, faveur: -3 }, d: "C'est, en gros, ce que l'Ordre fera toujours" },
+      { l: "Écouter ces tisserands avant de répondre", eff: { cohesion: 2, faveur: -2 }, fx: S => { S.faits.tisserands = S.tour; return "Ils vont par deux, ne mangent pas de viande, ne mentent pas, ne jurent pas. Votre frère quêteur est revenu perplexe : « Ils vivent mieux la Règle que nous. »"; } }],
   },
   nur: {
     titre: "Zengi assassiné", img: "epees", statut: "avéré", codex: "zengi", quand: S => S.tour >= 110 && S.flags.zengi && !S.flags.nur,
@@ -456,5 +464,5 @@ EVENEMENTS.partage = {
     { l: "Planter la bannière du Temple", eff: { prestige: 8, rel: { [r]: c.roi ? -32 : -14 }, faveur: c.roi ? -8 : -3, accuse: "orgueil" }, d: "La province devient terre du Temple", fx: S => { S.prov[c.p].r = "temple"; maisonOffre(S, c.p, 1, 6, 12); if (!S.faits.souverain) S.faits.souverain = S.tour; noter(S, `${PROV[c.p].nom} devient terre du Temple.`, "bon"); } }]; },
 };
 
-export const CHRONIQUE = ["champ", "gue", "naplouse", "anjou", "captif", "libere", "tyr", "champagne", "craon", "ambassade", "zengi", "eloge", "damas29", "barcelone", "foulques", "batailleur", "bagras", "hopital", "seisme", "barres", "monzon", "edesse", "edessetient", "vezelay", "nur", "cadmos", "pretroi", "siege48", "inab", "gaza", "adieu", ...CHRONIQUE2];
+export const CHRONIQUE = ["champ", "gue", "naplouse", "anjou", "captif", "libere", "tyr", "champagne", "craon", "ambassade", "zengi", "eloge", "damas29", "barcelone", "foulques", "batailleur", "bagras", "hopital", "seisme", "barres", "monzon", "edesse", "edessetient", "verfeil", "vezelay", "nur", "cadmos", "pretroi", "siege48", "inab", "gaza", "adieu", ...CHRONIQUE2];
 Object.assign(EVENEMENTS, SUITE, PROCES);

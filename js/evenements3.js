@@ -186,6 +186,14 @@ export const PROCES = {
       { l: "Répondre à chaque article, un par un", ...E({ pape: 5, vent: -4, piece: "articles" }) },
       { l: "Demander que les gens du roi sortent", ...E({ pape: 6, roi: 3, espoir: 6 }) }],
   },
+  p_autier: {
+    titre: "Un autre bûcher, à Toulouse", img: "flamme", statut: "avéré", codex: "p_autier",
+    texte: () => `Une lettre du Midi, glissée dans un pain. Le 10 avril, devant la cathédrale de Toulouse, on a brûlé Pierre Autier, vieux notaire d'Ax, le dernier grand prêcheur des bons hommes. Il a dit, à ce qu'on raconte, que si on le laissait parler, il convertirait toute la place.\n\nL'inquisiteur Bernard Gui, qui l'a jugé, a aussi votre dossier sur sa table. Les mêmes questions, les mêmes cachots, et le même mot, déjà, pour ceux qui reviennent sur leurs aveux : relaps.`,
+    choix: () => [
+      { l: "Lire la lettre aux prisonniers", ...E({ espoir: -4, vent: -4, piece: "contradictions" }) , d: "Qu'ils sachent ce que veut dire « relaps »" },
+      { l: "Se tenir le plus loin possible de ces hérétiques", ...E({ pape: 4, espoir: -2 }) },
+      { l: "Écrire que l'on brûle décidément beaucoup", ...E({ vent: -6, roi: 3 }) }],
+  },
   p_mai: {
     titre: "L'archevêque de Sens", img: "flamme", statut: "avéré", codex: "p_mai",
     ctx: S => { const p = P(S); return { D: p.roi * .6 + p.vent * .25 - p.pape * .35 + Math.min(30, p.defenseurs / 24) - (p.surs ? 13 : 0) }; },

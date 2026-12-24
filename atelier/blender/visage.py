@@ -111,6 +111,7 @@ def tete(p, M=Matrix.Identity(4), poils=True):
     for k, w in list(BASE.items()) + list(p.get('formes', {}).items()):
         ks = [k.replace('/', '/l-', 1), k.replace('/', '/r-', 1)] if k.split('/')[0] in ('eyes', 'cheek', 'ears') else [k]
         for q in ks: f[q] = f.get(q, 0) + w
+    if p.get('femme'): f = {k.replace('-male-', '-female-'): w * (1 if k[:5] == 'macro' else .35 if k in BASE or k.replace('/l-', '/').replace('/r-', '/') in BASE else .8) for k, w in f.items()}
     W = mh({k: w for k, w in f.items() if abs(w) > 1e-3}); P = W[IDX]; O = np.array([0, P[abs(Y - 7.28) < .1][:, 1].mean() if False else W[YREF[:, 0].astype(int), 1].mean(), W[YREF[:, 0].astype(int), 2].mean() - 1.0]); P = A(P - O); N = normales(P)
     leg = p.get('leger'); FF = [q for q in FQ if Y[list(q)].min() > 6.0] if leg else FQ; me = bpy.data.meshes.new('tete'); me.from_pydata([tuple(q) for q in P], [], FF); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); base = np.array(hexa(TEINTS.get(p.get('teint', 'clair'), p.get('teint')))[:3]); col = np.tile(base, (len(P), 1)); rouge = base * np.array([1.0, .62, .58]); som = base * np.array([.72, .62, .6])
     mix = lambda w, c: col + (c - col) * np.clip(w, 0, 1)[:, None]
@@ -122,6 +123,7 @@ def tete(p, M=Matrix.Identity(4), poils=True):
     VV, NN, HB = lire_(fin.vertices, 'co'), lire_(fin.vertices, 'normal'), lire_(fin.attributes['b0'].data, 'vector'); VV = VV + NN * rides(HB, max(0, a - .08), g)[:, None]; fin.vertices.foreach_set('co', VV.reshape(-1)); rog = HB[:, 1] < (0 if leg else 5.8); bas = np.where(rog)[0]; VV[bas] = VV[bas] * np.array([.55, .55, 1]) + np.array([0, .06, 0]); fin.vertices.foreach_set('co', VV.reshape(-1).astype(np.float32))
     E = A(placer_yeux(W) - O); me = bpy.data.meshes.new('yeux'); me.from_pydata([tuple(q) for q in E], [], YF); uv = me.uv_layers.new(name='uv'); uv.data.foreach_set('uv', np.array([YUV[i] for q in YFU for i in q], np.float32).reshape(-1)); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.materials.append(m_oeil(p.get('yeux', 'brun'))); oe = bpy.data.objects.new('yeux', me); bpy.context.scene.collection.objects.link(oe); lier(oe, M)
     cf = p.get('coiffe'); Pc = None
+    if cf and cf.startswith('voile'): lier(voile(P, N, etoffe(cf[6:] or '#efe9dc', None, 50)), M)
     if cf in ('cale', 'camail'): lier(cale(P, N, etoffe('#ece6d8', '#d6cebc', 60)) if cf == 'cale' else maille(P, N, etoffe('#a4acbc', '#3a404e', 40, .9, .4, .8)), M)
     if not poils: return o
     arb = cKDTree(VV); NV = (VV, NN); arb2, NV2 = arb, NV
@@ -142,7 +144,7 @@ def tete(p, M=Matrix.Identity(4), poils=True):
     if cf == 'cale': w = w * (Y < interp(Z, [.45, .75, .95, 1.2, 1.42], [6.95, 7.12, 7.6, 8.0, 8.1]))
     if c != 'aucun' and cf != 'camail':
         Lh = {'ras': .16, 'court': .42, 'tonsure': .36, 'chauve': .32, 'long': 1.25, 'boucle': .55}[c]; pousser(w, 11000 if c != 'long' else 13000, Lh, dh, nt=520 if c != 'long' else 300, touffes=.62 if c != 'ras' else .25, boucle=9 if c == 'boucle' else 2, k=9 if c != 'long' else 14, r=.0125, po=.45, ec=.035, cou=.95)
-    if not p.get('seulpoil'): pousser(m_sourcils(), 620, lambda b: np.full(len(b), .095 + .05 * a), lambda Q, u, no: nrm_(np.stack([np.sign(Q[:, 0]) * 1.3, 0 * Q[:, 0], .3 - .5 * u - .5 * pas(abs(Q[:, 0]), .25, .45)], 1)), k=5, r=.0062, po=.85, ec=.006, gr=gris * .7, cou=1)
+    if not p.get('seulpoil'): pousser(m_sourcils(), 130 if p.get('femme') else 620, lambda b: np.full(len(b), (.055 if p.get('femme') else .095) + .05 * a), lambda Q, u, no: nrm_(np.stack([np.sign(Q[:, 0]) * 1.3, 0 * Q[:, 0], .3 - .5 * u - .5 * pas(abs(Q[:, 0]), .25, .45)], 1)), k=5, r=.0062, po=.85, ec=.006, gr=gris * .7, cou=1)
     if b_ != 'rasee':
         L, nt, to, bo = {'naissante': (.09, 0, 0, 0), 'courte': (.24, 420, .4, 3), 'pleine': (.55, 320, .62, 5), 'longue': (1.05, 230, .72, 6), 'fourchue': (1.15, 200, .75, 5), 'pointue': (.85, 220, .7, 3), 'collier': (.5, 320, .6, 5)}[b_]
         w = mb * (doux(-Y, -6.62, -6.45) + .0 if b_ == 'collier' else 1); av = lambda b: .55 + .9 * doux(b[:, 2], .9, 1.5) * doux(-b[:, 1], -6.7, -6.3) if b_ not in ('courte', 'naissante') else np.ones(len(b))
@@ -254,3 +256,6 @@ if __name__ == '__main__':
     T = [dict(age=.1, barbe='courte', poil='brun', cheveux='court', yeux='brun'), dict(age=.45, barbe='pleine', poil='chatain', gris=.25, cheveux='court', yeux='bleu', recul=.3, teint='rose'), dict(age=.9, barbe='longue', poil='gris', gris=.92, cheveux='chauve', yeux='gris', teint='rose'), dict(age=.35, barbe='pointue', poil='noir', cheveux='long', teint='mat', yeux='brun')]
     for i, q in enumerate(T[:int(sys.argv[1]) if len(sys.argv) > 1 else 9]):
         t = time.time(); tete(q, Matrix.Rotation(math.radians(-16 + 10 * i), 4, 'Z')); t1 = time.time(); sc.render.filepath = f'/tmp/spr/v{i}.png'; bpy.ops.render.render(write_still=True); nettoyer(); print(i, round(t1 - t, 1), round(time.time() - t1, 1), flush=True)
+
+def voile(P, N, m, dec=.1):  # le voile et la guimpe : l'ovale du visage reste nu
+    ov = (abs(X) / .68) ** 2 + ((Y - 7.2) / np.where(Y > 7.2, .86, .74)) ** 2; vis = (ov < 1) & (Z > .5); o = coquille(P, N, ~vis & (Y > 5.8), dec - .06 * pas(LES['oreilles'], .05, .4), m, .04, 'voile'); o.modifiers['l'].iterations = 22; return o

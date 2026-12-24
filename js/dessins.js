@@ -11,6 +11,7 @@ function buste(nom, fond, mot, taille, couches, plombs) {
 }
 export function portrait(S, f, taille = 56) { const v = visage(S, f), n = v.startsWith("p_") ? 2 : 3; return buste(f.nom, ROYAUMES[PROV[f.terre]?.r]?.c || "#8fc0ee", "", taille, [["h_" + habit(S, f), 0, 1], [v, colonne(S, f), n]], "M0,30 L38,50 L0,72 M100,30 L62,50 L100,72 M50,0 V24"); }
 export function portraitRival(S, R, taille = 56) { return buste(R.n, ROYAUMES[R.r]?.c || "#a8445f", "", taille, [prince(S, R)], "M50,0 L100,50 L50,100 L0,50Z M50,18 L82,50 L50,82 L18,50Z"); }
+export function portraitQ(cle, nom, taille = 56) { return buste(nom, "#b9c6e8", "", taille, [["q_" + cle.replace(/_$/, ""), 0, 1]], "M0,30 L38,50 L0,72 M100,30 L62,50 L100,72 M50,0 V24"); } // les personnages des récits
 const MOTIFS = {
   epees: `<path d="M34,32 L80,82 L85,85 L83,79 L37,29Z M86,32 L40,82 L35,85 L37,79 L83,29Z" fill="#eef1f8"/><path d="M69,81 L81,69 M51,81 L39,69" stroke-width="7" stroke="#0f0d16"/><path d="M69,81 L81,69 M51,81 L39,69" stroke-width="3.4" stroke="#f2cf57"/>`,
   couronne: `<path d="M33,78 L30,42 L44,57 L52,36 L60,55 L68,36 L76,57 L90,42 L87,78Z" fill="#f2cf57"/><path d="M33,78 H87 V86 H33Z" fill="#c3122b"/><circle cx="60" cy="68" r="5" fill="#8fc0ee"/><circle cx="44" cy="70" r="3.5" fill="#5fb583"/><circle cx="76" cy="70" r="3.5" fill="#5fb583"/>`,

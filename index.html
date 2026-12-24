@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Non nobis</title>
-<meta name="description" content="Jeu de gestion historique au tour par tour où l'on dirige l'Ordre du Temple, de 1119 à 1187 puis pendant le procès de 1306 à 1314. Carte tactile de l'Europe et de la Terre sainte dessinée comme un vitrail, prêts aux rois, diplomatie avec Saladin, interrogatoires, concile de Vienne, Jacques de Molay. Les batailles, dont Hattin et Miravet, se jouent sur une grille isométrique en relief, dans l'esprit de Final Fantasy Tactics. Musique originale. Pensé pour iPad.">
+<meta name="description" content="Jeu de gestion historique au tour par tour où l'on dirige l'Ordre du Temple, de 1119 à 1187 puis pendant le procès de 1306 à 1314. Carte tactile de l'Europe et de la Terre sainte dessinée comme un vitrail, prêts aux rois, diplomatie avec Saladin, interrogatoires, concile de Vienne, Jacques de Molay. Les batailles, dont Hattin et Miravet, se jouent sur une grille isométrique en relief, dans l'esprit de Final Fantasy Tactics. Cinq récits à part : les cathares et Montségur, la flotte de La Rochelle, la traversée vers l'Amérique, Oak Island, Rennes-le-Château. Musique originale. Pensé pour iPad.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,13 +36,18 @@
   <div id="b-charge" role="status" hidden></div>
   <footer id="b-bas"></footer>
 </section>
+<section id="recit" hidden aria-label="Récit">
+  <header id="r-haut"><div id="r-titre"></div><div id="r-jauges"></div><button id="r-menu" type="button" data-a="r:menu" aria-label="Menu"></button></header>
+  <div id="r-carte"></div>
+  <aside id="r-pan"><nav id="r-onglets"></nav><div id="r-cont"></div><footer id="r-pied"><div id="r-ordres"></div><button id="r-fin" type="button" class="fort"></button></footer></aside>
+</section>
 <div id="voile" hidden><section id="fenetre" role="dialog" aria-modal="true"></section></div>
 <section id="titre">
   <div class="cadre">
     <h1>Non nobis</h1>
     <p>Neuf chevaliers, une route dangereuse, presque pas d'argent. Dirigez l'Ordre du Temple de Maître en Maître, sur la carte comme sur le champ de bataille.</p>
     <div id="lancer"><p id="chargement">Préparation de la carte…</p></div>
-    <small>Prototype. De 1119 à 1187, puis le procès de 1306 à 1314. Le son démarre au premier toucher et se règle dans le menu.</small>
+    <small>De 1119 à 1187, le procès de 1306 à 1314, et cinq récits. Le son démarre au premier toucher et se règle dans le menu.</small>
   </div>
 </section>
 <script type="module" src="js/interface.js"></script>

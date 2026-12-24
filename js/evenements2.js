@@ -218,6 +218,30 @@ export const SUITE = {
       { l: "Prendre les cent mille dinars", eff: { or: 280, rel: { jerusalem: -14 }, accuse: "infideles" }, fx: S => { retenir(S, "ayyoub", 16, "Vous avez accepté son offre et tenu parole", true); } },
       { l: "Bâtir ailleurs, en silence", eff: { or: -50 }, d: "Une maison en Galilée", fx: S => maisonOffre(S, "gal", 1, 5, 10) }],
   },
+  lombers: {
+    titre: "Bons hommes et évêques", img: "sceau", statut: "avéré", codex: "lombers", quand: S => S.tour >= T(1165, 1) && S.tour <= T(1167, 0),
+    texte: S => `À Lombers, près d'Albi, on a fait asseoir face à face des évêques et des gens que l'on appelle ici les bons hommes. Toute la noblesse du pays était là pour entendre. Les évêques posaient les questions. Les autres ont répondu par l'Évangile, en langue d'oc, et la foule comprenait tout.\n\nQuand on leur a demandé de jurer qu'ils disaient vrai, ils ont refusé : il est écrit de ne pas jurer. ${S.faits.tisserands ? "Votre frère quêteur a reconnu deux des tisserands d'autrefois." : "Le vicomte Trencavel a fait semblant de regarder ailleurs."}`,
+    choix: () => [
+      { l: "Témoigner pour les évêques", eff: { faveur: 6, lien: { toul: -8, car: -8 } } },
+      { l: "Rappeler que les Templiers non plus n'aiment pas les serments", eff: { lien: { toul: 8, car: 9, lan: 4 }, faveur: -4 }, d: "On sourit dans les bancs" },
+      { l: "Ne rien dire, et noter qui était assis où", eff: { oc: 25, cohesion: 2 }, d: "Des deux côtés, des donateurs" }],
+  },
+  felix: {
+    titre: "Un évêque venu de Constantinople", img: "livre", statut: "débattu", codex: "felix", quand: S => S.tour >= T(1167, 1) && S.tour <= T(1169, 0),
+    texte: () => `Un marchand jure avoir vu, à Saint-Félix, entre Toulouse et Castelnaudary, une assemblée immense. Un homme venu d'Orient, Niquinta, y aurait donné le baptême de l'Esprit et tracé les limites d'évêchés, comme on borne des champs.\n\n« Une Église entière, frère. Avec ses évêques. Dans vos vignes. »`,
+    choix: () => [
+      { l: "Prévenir Rome", eff: { faveur: 5, lien: { toul: -6 } } },
+      { l: "Demander d'abord une preuve", eff: { cohesion: 3 }, fx: () => "Il a promis un parchemin. On l'attendra cinq cents ans : le seul texte qui raconte cette assemblée paraît en 1660." },
+      { l: "Demander à Niquinta des nouvelles de Constantinople", eff: { rel: { byzance: 4 }, faveur: -3 } }],
+  },
+  maurand: {
+    titre: "Pierre Maurand, bourgeois et pénitent", img: "clefs", statut: "avéré", codex: "maurand", quand: S => S.tour >= T(1178, 2) && S.tour <= T(1180, 0),
+    texte: S => `Le cardinal de Saint-Chrysogone et l'abbé de Clairvaux sont entrés à Toulouse sous les sifflets. Il leur fallait un nom : ce fut Pierre Maurand, l'un des hommes les plus riches de la ville, une tour, des moulins, et de drôles d'idées sur l'hostie. On l'a fouetté d'église en église.\n\nSa peine : trois ans à servir les pauvres à Jérusalem. C'est au Temple de l'y conduire.${S.prov.jer?.r === "ayyoub" ? " Sauf que Jérusalem n'est plus à nous." : ""}`,
+    choix: () => [
+      { l: "L'embarquer, et le traiter en pèlerin", eff: { lien: { toul: 12 }, prestige: 2 }, fx: () => "Il a lavé des pieds pendant trois ans sans se plaindre. On dit qu'à son retour, Toulouse l'a élu consul." },
+      { l: "Lui proposer d'acheter sa peine", eff: { oc: 90, accuse: "avarice" }, d: "On finira par le savoir" },
+      { l: "Le livrer à la garde du cardinal", eff: { faveur: 7, lien: { toul: -10 } } }],
+  },
   latran: {
     titre: "Le procès du Latran", img: "clefs", statut: "avéré", codex: "latran", quand: S => S.tour >= T(1179, 0) && S.priv.omne,
     texte: S => `Trois cents évêques sont réunis à Rome. L'archevêque Guillaume de Tyr est venu de loin pour vous accuser. Vos chapelains disent la messe dans des villes interdites, vos sonneurs couvrent les siennes, vos quêteurs enterrent des excommuniés contre un don.`,
@@ -391,7 +415,7 @@ export const SUITE = {
 };
 for (const k in SUITE) SUITE[k].suite = 1;
 
-export const CHRONIQUE2 = ["tortose", "siegeascalon", "breche", "damas54", "nasr", "plantagenet", "houle", "calatrava", "schisme", "tomar", "gisors", "boqaa", "harim", "grotte", "calife", "egypte", "chirkouh", "gaza70", "becket", "mesnil", "nur74", "damas74", "montgisard", "gue78", "latran", "litani", "mine", "treve80", "merrouge", "verone", "londres", "guy", "caravane", "cresson", "hattin", "apres87"];
+export const CHRONIQUE2 = ["tortose", "siegeascalon", "breche", "damas54", "nasr", "plantagenet", "houle", "calatrava", "schisme", "tomar", "gisors", "boqaa", "harim", "grotte", "calife", "egypte", "chirkouh", "gaza70", "lombers", "felix", "becket", "mesnil", "nur74", "damas74", "montgisard", "gue78", "maurand", "latran", "litani", "mine", "treve80", "merrouge", "verone", "londres", "guy", "caravane", "cresson", "hattin", "apres87"];
 
 // ---------- effets ----------
 function siegeRoi(S, p) { S.flags.ascalon = 2; if (rnd(S) < p) { changerMain(S, "asc", "jerusalem"); S.prov.asc.rav = 1; noter(S, "Ascalon se rend au roi le 19 août 1153.", "bon"); return "Ascalon se rend. La garnison sort en bon ordre, et le royaume n'a plus d'ennemi sur sa côte."; } noter(S, "Le siège d'Ascalon est levé.", "mauvais"); return "La flotte d'Égypte a ravitaillé la ville. Le roi lève le siège en pleurant de colère."; }

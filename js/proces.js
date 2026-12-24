@@ -79,7 +79,7 @@ export function dire(S, txt, ton = "") { M.noter(S, txt, ton); }
 function dater(S, q, t) { const P = S.proces; P.quand = q; S.tour = t; }
 export function entrerTour(S) {
   const P = S.proces, L = P.acte === 1 ? T1 : T4, [q, t, e] = L[P.i]; dater(S, q, t); if (t >= T(1307, 1) && S.souverains.angleterre === "Édouard Ier") { S.souverains.angleterre = S.souverains.aquitaine = "Édouard II"; if (P.i > 4) dire(S, "Édouard Ier est mort. Son fils Édouard II lui succède en Angleterre."); }
-  S.ordres = ordresP(S); M.declencher(S, e);
+  S.ordres = ordresP(S); M.declencher(S, e); if (e === "p_memoire" && !S.vus.p_autier) M.declencher(S, "p_autier");
 }
 export const ordresP = S => { const P = S.proces; if (P.acte === 1) return P.i >= T1.length - 1 ? 0 : 3; if (P.acte === 4) return P.i >= T4.length - 1 ? 0 : Math.min(4, 2 + (orateur(S) ? 1 : 0) + (dehors(S).filter(c => !GENS[c].ici).length >= 2 ? 1 : 0)); return 0; };
 export function finTourP(S) {

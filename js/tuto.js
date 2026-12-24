@@ -55,7 +55,7 @@ const bases = {
     { c: bloc("[data-a=passage]", "section"), t: "Au printemps, le <b>passage d'outre-mer</b> enverra l'or et les recrues de France vers l'Orient. Un ordre, un petit risque de naufrage, et une saison de mer.\n\nPlus tard, une Règle obtenue à Rome permettra des convois réguliers." },
     { c: "[data-o=conseil]", t: "Dernière chose, la plus utile.", f: "Touchez « Conseil »", ok: () => ui().onglet === "conseil" && !ui().prov },
     { c: titre("Le chapitre suggère"), t: "Quand vous ne savez plus quoi faire, regardez ici. Le chapitre propose jusqu'à trois idées, avec le bouton qui y mène.\n\nEn bas de chaque écran, un lien ouvre aussi la page du guide qui l'explique." },
-    { t: "Vous connaissez maintenant la boucle du jeu : <b>quêter</b> en France, <b>fonder</b>, <b>faire passer</b> l'or et les hommes, <b>protéger</b> la route.\n\nLa partie court jusqu'en 1187. Elle ne s'arrête avant que si la cohésion tombe à zéro, ou s'il ne reste plus de chevaliers ou de maison.", b: "Terminer la leçon" },
+    { t: "Vous connaissez maintenant la boucle du jeu : <b>quêter</b> en France, <b>fonder</b>, <b>faire passer</b> l'or et les hommes, <b>protéger</b> la route.\n\nLa partie court jusqu'en 1306, avec un bilan en 1152 et un autre en 1188. Elle ne s'arrête avant que si la cohésion tombe à zéro, ou s'il ne reste plus de chevaliers ou de maison.", b: "Terminer la leçon" },
   ],
 };
 

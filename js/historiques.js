@@ -3,6 +3,7 @@
 import * as M from "./moteur.js";
 import { accuser } from "./dettes.js";
 import { HISTORIQUES } from "./donnees.js";
+import { BATAILLES4, SCENES4 } from "./historiques2.js";
 
 const n = (type, k = 0, o = {}) => ({ type, dn: k, ...o }); // dn : écart de niveau avec les vôtres
 export const BATAILLES = {
@@ -105,6 +106,7 @@ export const BATAILLES = {
   },
 };
 
+{ const L = Object.entries(BATAILLES), k = L.findIndex(([, H]) => H.an > 1200); for (const c in BATAILLES) delete BATAILLES[c]; for (const [c, H] of [...L.slice(0, k), ...Object.entries(BATAILLES4), ...L.slice(k)]) BATAILLES[c] = H; }
 // ---------- ce que ces combats changent dans la partie ----------
 const rap = (S, titre, img, ton, txt, codex) => S.file.push({ type: "rapport", titre, img, ton, txt, codex });
 const pris = (S, p, r) => { if (!M.ami(S.prov[p].r)) M.changerMain(S, p, r); }, tombe = (S, p, r) => { if (M.ami(S.prov[p].r)) M.changerMain(S, p, r); };
@@ -128,3 +130,4 @@ export function desastre(S) {
   M.noter(S, `Désastre de Hattin. Tombent : ${L.join(", ")}.`, "mauvais"); rap(S, "Les Cornes de Hattin", "flamme", "mauvais", `Le roi est pris, la Vraie Croix est perdue. Deux jours plus tard, les Templiers prisonniers sont décapités un par un devant les tentes.\n\nLes villes s'ouvrent les unes après les autres : ${L.join(", ") || "aucune, contre toute attente"}.${M.ami(S.prov.jer.r) ? "\n\nJérusalem, elle, tient encore." : ""}`, "hattin");
 }
 export const heros = b => b.heros.map(k => HISTORIQUES[k]);
+Object.assign(SCENES, SCENES4);

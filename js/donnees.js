@@ -2,7 +2,7 @@
 // Chaque entrée du codex porte un statut : "avéré", "débattu" ou "légende".
 
 export const SAISONS = ["Printemps", "Été", "Automne", "Hiver"];
-export const DEBUT = 1119, ETAPE = 132, FIN_TOUR = 276; // printemps 1119 à hiver 1187, avec une étape après 1151
+export const DEBUT = 1119, ETAPE = 132, ETAPE2 = 276, FIN_TOUR = 750; // printemps 1119 à l'été 1306, avec une étape après 1151 et une après 1187
 export const T = (an, s = 0) => (an - DEBUT) * 4 + s; // numéro de saison : 0 printemps, 1 été, 2 automne, 3 hiver
 
 // bloc : latin (Orient franc), occident, musulman, byzantin, armenien, temple, autre
@@ -27,6 +27,7 @@ export const ROYAUMES = {
   edesse: { nom: "Comté d'Édesse", bloc: "latin", c: "#eeb04a", rel: 0, f: 56, s: [[1118, "régence"], [1119.6, "Josselin Ier"], [1131.6, "Josselin II"]] },
   armenie: { nom: "Principauté arménienne", bloc: "armenien", c: "#e58cc3", rel: 0, f: 35, s: [[1100, "Thoros Ier"], [1129, "Léon Ier"], [1145, "Thoros II"], [1170, "Mleh"], [1175, "Roupen III"], [1187, "Léon II"]] },
   fatimides: { nom: "Califat fatimide", bloc: "musulman", c: "#43a56e", rel: -30, f: 72, s: [[1094, "al-Afdal, vizir"], [1121.9, "al-Bataïhi, vizir"], [1125.7, "calife al-Amir"], [1131, "calife al-Hafiz"], [1149.7, "calife al-Zafir"], [1154.4, "Ibn Ruzzik, vizir"], [1163, "Chawar"]] },
+  chypre: { nom: "Royaume de Chypre", bloc: "latin", c: "#e9b7a0", rel: 5, f: 32, s: [[1192.4, "Guy de Lusignan"], [1194.4, "Aimery de Lusignan"], [1205.3, "Hugues Ier de Chypre"], [1218.1, "Alix de Champagne"], [1233, "Henri Ier de Chypre"], [1253.1, "Plaisance d'Antioche"], [1267.9, "Hugues III de Lusignan"], [1284.3, "Henri II de Lusignan"]] },
   damas: { nom: "Émirat de Damas", bloc: "musulman", c: "#9676c9", rel: -20, f: 62, s: [[1104, "Tughtekin"], [1128, "Buri"], [1132, "Ismaïl"], [1138, "Unur"], [1149.6, "Abaq"]] },
   alep: { nom: "Émirat d'Alep", bloc: "musulman", c: "#a8445f", rel: -30, f: 74, s: [[1118, "Ilghazi"], [1122.8, "Balak"], [1125, "al-Borsoqi"], [1126.9, "querelles d'émirs"]] },
   mossoul: { nom: "Atabeg de Mossoul", bloc: "musulman", c: "#7c5794", rel: -20, f: 55, s: [[1115, "les atabegs seldjoukides"], [1127, "Zengi"], [1146.7, "Sayf ad-Din Ghazi"], [1149.8, "Qutb ad-Din Mawdoud"], [1170.7, "Sayf ad-Din Ghazi II"], [1180.5, "Izz ad-Din Masud"]] },
@@ -37,13 +38,13 @@ export const ROYAUMES = {
   portugal: { nom: "Royaume de Portugal", bloc: "autre", c: "#4f9fc0", rel: 5, s: [[1128, "Alphonse Henriques"], [1185.9, "Sanche Ier"]] },
   almoravides: { nom: "Almoravides", bloc: "autre", c: "#4c9d8a" }, hammadides: { nom: "Hammadides", bloc: "autre", c: "#8d8f4a" }, zirides: { nom: "Zirides", bloc: "autre", c: "#a5764a" },
   normands: { nom: "Normands d'Italie", bloc: "autre", c: "#cf5b46", rel: 0, s: [[1111, "Guillaume et Roger"], [1130.9, "Roger II"], [1154.1, "Guillaume Ier"], [1166.4, "Guillaume II"]] }, venise: { nom: "Venise", bloc: "autre", c: "#c94b57" }, genes: { nom: "Gênes", bloc: "autre", c: "#d9d5c7" }, pise: { nom: "Pise", bloc: "autre", c: "#b8604f" },
-  hongrie: { nom: "Hongrie", bloc: "autre", c: "#7fae63" }, pologne: { nom: "Pologne", bloc: "autre", c: "#c96a83" }, danemark: { nom: "Danemark", bloc: "autre", c: "#cf7a55" }, suede: { nom: "Suède", bloc: "autre", c: "#b9a94c" },
+  romanie: { nom: "Empire latin", bloc: "autre", c: "#c9a0d8" }, hongrie: { nom: "Hongrie", bloc: "autre", c: "#7fae63" }, pologne: { nom: "Pologne", bloc: "autre", c: "#c96a83" }, danemark: { nom: "Danemark", bloc: "autre", c: "#cf7a55" }, suede: { nom: "Suède", bloc: "autre", c: "#b9a94c" },
   ecosse: { nom: "Écosse", bloc: "autre", c: "#6f9ec4" }, galles: { nom: "Galles", bloc: "autre", c: "#7eb18b" }, irlande: { nom: "Irlande", bloc: "autre", c: "#5fa67e" },
   baltes: { nom: "Païens de la Baltique", bloc: "autre", c: "#8b8b7c" }, rus: { nom: "Principautés rus", bloc: "autre", c: "#7e93b8" }, coumans: { nom: "Coumans", bloc: "autre", c: "#a89b67" },
   serbie: { nom: "Serbie", bloc: "autre", c: "#9c7c9f" }, georgie: { nom: "Géorgie", bloc: "autre", c: "#c06f8a" }, turcs: { nom: "Émirs turcs", bloc: "autre", c: "#8d6a5b" }, rum: { nom: "Sultanat de Roum", bloc: "autre", c: "#62a08f" }, danichmend: { nom: "Danichmendides", bloc: "autre", c: "#96985a" }, abbassides: { nom: "Califat abbasside", bloc: "autre", c: "#6d6d78" },
 };
 
-export const LATINS = ["jerusalem", "tripoli", "antioche", "edesse"];
+export const LATINS = ["jerusalem", "tripoli", "antioche", "edesse", "chypre"];
 export const HOSTILES = ["fatimides", "damas", "alep", "mossoul", "ayyoub"];
 // provinces de la route des pèlerins
 export const ROUTE = ["jaf", "jer", "jeri", "heb", "nap", "ces", "acr", "gal"];
@@ -100,9 +101,24 @@ export const HISTORIQUES = {
   milly: ["Philippe de Milly", "nap", 1120, 7, 6, 7, 5, ["veteran", "mondain"]],
   ridefort: ["Gérard de Ridefort", "fla", 1142, 8, 4, 4, 4, ["hardi", "ambitieux"]],
   mailly: ["Jacques de Mailly", "tou", 1150, 9, 3, 3, 8, ["hardi", "loyal"]],
+  // le siècle d'Acre ; naissances et origines souvent estimées
+  terric: ["Frère Terric", "fla", 1140, 6, 7, 6, 7, ["loyal", "prudent"]],
+  sable: ["Robert de Sablé", "mai", 1150, 8, 7, 8, 5, ["mondain", "veteran"]],
+  herail: ["Gilbert Hérail", "pro", 1152, 5, 8, 7, 6, ["prudent", "lettre"]],
+  plessis: ["Philippe du Plessis", "anj", 1165, 7, 6, 6, 6, ["orgueilleux", "veteran"]],
+  chartres: ["Guillaume de Chartres", "blo", 1178, 7, 7, 5, 7, ["pieux", "hardi"]],
+  montaigu: ["Pierre de Montaigu", "auv", 1172, 8, 7, 7, 6, ["prudent", "veteran"]],
+  perigord: ["Armand de Périgord", "per", 1190, 7, 5, 6, 5, ["ambitieux", "hardi"]],
+  sonnac: ["Guillaume de Sonnac", "que", 1200, 8, 6, 7, 7, ["prudent", "loyal"]],
+  vichiers: ["Renaud de Vichiers", "cha", 1205, 7, 7, 7, 4, ["mondain", "ambitieux"]],
+  berard: ["Thomas Bérard", "pie", 1210, 6, 7, 8, 6, ["prudent", "eloquent"]],
+  beaujeu: ["Guillaume de Beaujeu", "lyo", 1230, 9, 6, 7, 5, ["orgueilleux", "veteran"]],
+  gaudin: ["Thibaut Gaudin", "blo", 1229, 5, 8, 6, 9, ["pieux", "prudent"]],
+  molay: ["Jacques de Molay", "com", 1244, 7, 5, 3, 7, ["loyal", "austere"]],
 };
 // qui prend l'habit, et quand (saison, en Orient ou en Occident)
-export const ARRIVEES = [["blanquefort", T(1154, 2), "or"], ["foucher", T(1155, 0), "or"], ["hastings", T(1155, 2), "oc"], ["stamand", T(1156, 1), "or"], ["pais", T(1156, 3), "oc"], ["lacy", T(1160, 1), "or"], ["torroja", T(1163, 1), "oc"], ["mesnil", T(1165, 1), "or"], ["milly", T(1166, 0), "or"], ["ridefort", T(1180, 1), "or"], ["mailly", T(1182, 0), "or"]];
+export const ARRIVEES = [["blanquefort", T(1154, 2), "or"], ["foucher", T(1155, 0), "or"], ["hastings", T(1155, 2), "oc"], ["stamand", T(1156, 1), "or"], ["pais", T(1156, 3), "oc"], ["lacy", T(1160, 1), "or"], ["torroja", T(1163, 1), "oc"], ["mesnil", T(1165, 1), "or"], ["milly", T(1166, 0), "or"], ["ridefort", T(1180, 1), "or"], ["mailly", T(1182, 0), "or"],
+  ["terric", T(1184, 0), "or"], ["herail", T(1186, 0), "oc"], ["sable", T(1191, 1), "or"], ["plessis", T(1191, 2), "or"], ["chartres", T(1203, 1), "or"], ["montaigu", T(1206, 1), "oc"], ["perigord", T(1218, 1), "or"], ["sonnac", T(1229, 1), "oc"], ["vichiers", T(1236, 1), "oc"], ["berard", T(1240, 1), "or"], ["beaujeu", T(1253, 1), "or"], ["gaudin", T(1258, 1), "or"], ["molay", T(1265, 3), "or"]];
 export const PRENOMS = ["Guillaume", "Raoul", "Gautier", "Renaud", "Eudes", "Bernard", "Hugues", "Robert", "Geoffroy", "Thierry", "Foulques", "Aimery", "Guy", "Pierre", "Bertrand", "Raymond", "Arnaud", "Jean", "Simon", "Baudouin", "Henri", "Gilbert", "Anseau", "Milon", "Garin", "Roger", "Étienne", "Pons", "Josselin", "Barthélemy", "Philippe", "Lambert"];
 export const TERRES = {
   idf: ["Montlhéry", "Montmorency", "Dammartin"], orl: ["Beaugency", "Pithiviers"], ber: ["Déols", "Sancerre"], ver: ["Ham", "Péronne"], pic: ["Boves", "Montdidier"], rem: ["Roucy", "Rethel"], cha: ["Brienne", "Bar-sur-Aube", "Joinville", "Chacenay"], blo: ["Vendôme", "Châteaudun"], fla: ["Béthune", "Gand"], art: ["Lens", "Aire"], nor: ["Gournay", "Tancarville"], bno: ["Bayeux", "Vire"], mai: ["Laval", "Sablé"], anj: ["Craon", "Montreuil"], tou: ["Amboise", "Chinon"], bre: ["Vitré", "Clisson"], bbr: ["Léon"], poi: ["Lusignan", "Thouars", "Parthenay"], sai: ["Rancon", "Pons"], lim: ["Ventadour", "Turenne"], per: ["Hautefort"], guy: ["Blanquefort", "Bourg"], gas: ["Armagnac", "Albret"], auv: ["Mercœur", "Polignac"], niv: ["Donzy", "Clamecy"], bou: ["Vergy", "Montbard", "Châtillon"], mac: ["Brancion", "Berzé"], que: ["Séverac", "Gourdon"], toul: ["Lanta", "Verfeil"], car: ["Termes", "Minerve"], lan: ["Uzès", "Lunel", "Bourbouton"], rou: ["Castelnou"], pro: ["Les Baux", "Pontevès"], val: ["Crest", "Montélimar"], dau: ["Clérieux", "Sassenage"], lyo: ["Beaujeu", "Forez"], com: ["Tramelay", "Salins"], lor: ["Apremont", "Commercy"], sav: ["Miolans"],
@@ -140,6 +156,11 @@ export const DESSEINS = {
   creancier: { n: "Tenir les princes par la bourse", d: "500 besants dus à l'Ordre", but: 500, r: { prestige: 6, oc: 100 }, des: 70 },
   respect: { n: "Un ennemi qui vous respecte", d: "Le plus puissant adversaire à 35 d'estime ou plus", but: 35, r: { prestige: 14, or: 120 }, des: 100 },
   ville: { n: "Garder la Ville sainte", d: "Sécurité de la route à 70 % ou plus", but: 70, r: { prestige: 15, cohesion: 10 }, des: 132 },
+  acre: { n: "Reprendre Acre", d: "Acre aux mains des Latins ou de l'Ordre", but: 1, r: { prestige: 14, or: 120 }, des: 276 },
+  cote: { n: "Tenir la côte", d: "5 maisons du Temple dans des ports d'Orient", but: 5, r: { prestige: 12, cohesion: 8 }, des: 276 },
+  retour: { n: "Revoir Jérusalem", d: "Jérusalem aux mains des Latins ou de l'Ordre", but: 1, r: { prestige: 25, faveur: 12, cohesion: 12 }, des: 276 },
+  murs: { n: "Des murs qu'on ne prend pas", d: "3 châteaux (niveau 3) en Orient", but: 3, r: { prestige: 14, cohesion: 8 }, des: 276 },
+  banque: { n: "Le coffre des rois", d: "2 000 besants en Orient et en Occident", but: 2000, r: { faveur: 6, prestige: 8 }, des: 300 },
 };
 
 export const CODEX = {

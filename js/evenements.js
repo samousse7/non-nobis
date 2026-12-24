@@ -4,6 +4,7 @@ import { T, HISTORIQUES, ROYAUMES, enProv, aVille, laVille } from "./donnees.js"
 import { PROV, maitre, souverain, creerFrere, maisons, estOr, estOc, ami, hommes, hommesOrient, vivants, val, op, lier, posteDe, tire, rnd, entre, entier, creerMenace, changerMain, plusGrande, noter, obtenirPriv, abdiquer, appliquer, nomRoyaume, repOccident, accueil, saison, declencher, mettreEnAttente, niveau, valeur, mourir, libererPoste, securite, nommer } from "./moteur.js";
 import { PROCES } from "./evenements3.js";
 import { SUITE, CHRONIQUE2, saison2 } from "./evenements2.js";
+import { SIECLE, CHRONIQUE3 } from "./evenements4.js";
 import { devoir, risque, accuser, GAGES } from "./dettes.js";
 export { saison2 };
 
@@ -464,5 +465,5 @@ EVENEMENTS.partage = {
     { l: "Planter la bannière du Temple", eff: { prestige: 8, rel: { [r]: c.roi ? -32 : -14 }, faveur: c.roi ? -8 : -3, accuse: "orgueil" }, d: "La province devient terre du Temple", fx: S => { S.prov[c.p].r = "temple"; maisonOffre(S, c.p, 1, 6, 12); if (!S.faits.souverain) S.faits.souverain = S.tour; noter(S, `${PROV[c.p].nom} devient terre du Temple.`, "bon"); } }]; },
 };
 
-export const CHRONIQUE = ["champ", "gue", "naplouse", "anjou", "captif", "libere", "tyr", "champagne", "craon", "ambassade", "zengi", "eloge", "damas29", "barcelone", "foulques", "batailleur", "bagras", "hopital", "seisme", "barres", "monzon", "edesse", "edessetient", "verfeil", "vezelay", "nur", "cadmos", "pretroi", "siege48", "inab", "gaza", "adieu", ...CHRONIQUE2];
-Object.assign(EVENEMENTS, SUITE, PROCES);
+export const CHRONIQUE = ["champ", "gue", "naplouse", "anjou", "captif", "libere", "tyr", "champagne", "craon", "ambassade", "zengi", "eloge", "damas29", "barcelone", "foulques", "batailleur", "bagras", "hopital", "seisme", "barres", "monzon", "edesse", "edessetient", "verfeil", "vezelay", "nur", "cadmos", "pretroi", "siege48", "inab", "gaza", "adieu", ...CHRONIQUE2, ...CHRONIQUE3];
+Object.assign(EVENEMENTS, SUITE, PROCES, SIECLE);

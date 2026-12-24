@@ -2,6 +2,7 @@
 // S.rivaux[id] : la personne. S.tetes[royaume] = { id, att } : qui commande, et qui l'histoire attendait.
 import * as M from "./moteur.js";
 import { ROYAUMES, HOSTILES, LATINS, deVille, laVille, aVille } from "./donnees.js";
+import { attendu3, calme } from "./siecle.js";
 
 const borne = (x, a = -100, b = 100) => Math.max(a, Math.min(b, x));
 // base : a priori envers l'Ordre. treve, razzia, campagne : multiplicateurs. rancune : poids des offenses. gratitude : poids des bienfaits.
@@ -26,6 +27,14 @@ export const RIVAUX = {
   nur: { n: "Nur ad-Din", r: "alep", ne: 1118, G: 7, D: 7, t: ["fervent", "patient"], v: ["turban", "#fbf7ea", "#2f7d57", 0, "#a8714a"], sp: "nura", codex: "nuraddin" },
   chawar: { n: "Chawar", r: "fatimides", ne: 1115, G: 4, D: 8, t: ["fourbe", "calculateur"], v: ["turban", "#d9f0df", "#43a56e", 1, "#b87d52"], codex: "egypte" },
   saladin: { n: "Saladin", r: "ayyoub", ne: 1137, G: 7, D: 9, t: ["genereux", "calculateur"], v: ["turban", "#fbf7ea", "#2a2430", 1, "#cb9468", "or"], sp: "sala", codex: "saladin" },
+  adil: { n: "al-Adil", r: "ayyoub", ne: 1145, G: 7, D: 9, t: ["diplomate", "calculateur"], sp: "sala", codex: "adil" },
+  kamil: { n: "al-Kamil", r: "ayyoub", ne: 1177, G: 6, D: 10, t: ["diplomate", "genereux"], sp: "sala", codex: "kamil" },
+  salih: { n: "as-Salih Ayyub", r: "ayyoub", ne: 1205, G: 7, D: 5, t: ["impitoyable", "calculateur"], sp: "sala", codex: "forbie" },
+  baybars: { n: "Baybars", r: "ayyoub", ne: 1223, G: 10, D: 7, t: ["impitoyable", "fourbe"], sp: "zeng", codex: "baybars" },
+  qalawun: { n: "Qalawun", r: "ayyoub", ne: 1222, G: 8, D: 8, t: ["patient", "calculateur"], sp: "sala", codex: "qalawun" },
+  khalil: { n: "al-Ashraf Khalil", r: "ayyoub", ne: 1262, G: 8, D: 4, t: ["belliqueux", "impitoyable"], sp: "zeng", codex: "acre91" },
+  hulagu: { n: "Hülegü", r: "mossoul", ne: 1217, G: 9, D: 5, t: ["impitoyable", "belliqueux"], sp: "zeng", codex: "mongols" },
+  ghazan: { n: "Ghazan", r: "mossoul", ne: 1271, G: 8, D: 7, t: ["diplomate", "belliqueux"], sp: "zeng", codex: "ruad" },
 };
 const PARNOM = Object.fromEntries(Object.entries(RIVAUX).map(([k, R]) => [R.n, k]));
 const GENERAUX = { ayyoub: ["Taqi ad-Din", "al-Adil", "Gökböri", "Farrukh Shah", "Qaymaz"], alep: ["Chirkouh", "Majd ad-Din", "Sawar", "Aqsunqur"], damas: ["Ayaz", "Mahmud", "Sunqur"], mossoul: ["Ali Kutchuk", "Fakhr ad-Din", "Qaymaz"], fatimides: ["Dirgham", "Ridwan", "Ibn Sallar", "Tala'i"] };
@@ -45,6 +54,7 @@ function inconnu(S, r, nom) {
 }
 export const vifR = (S, id) => S.rivaux?.[id]?.vif !== false;
 export function attendu(S, r) { // le nom que l'histoire donne à cette date
+  const n3 = attendu3(S, r); if (n3) return n3;
   if (r === "alep" && S.flags.gumus) return "Gumuchtekin, régent"; if ((r === "alep" || r === "mossoul") && S.flags.zengi) { if (!S.flags.nur) return "Zengi"; if (r === "alep") return "Nur ad-Din"; }
   if (r === "ayyoub") return "Saladin"; const l = ROYAUMES[r].s, d = M.dateDec(S); let n = l[0][1]; for (const [a, x] of l) if (d >= a) n = x; return n;
 }
@@ -92,7 +102,7 @@ export function majRivaux(S) {
     if (R.t.includes("fourbe") && treve(S, r) && M.rnd(S) < .06) { delete S.rel["treve_" + r]; M.noter(S, `${R.n} rompt la trêve sans prévenir.`, "mauvais"); }
   }
   // querelles entre voisins musulmans
-  if (M.saison(S) === 1) for (const r of presentsR(S)) { const b = butDe(S, r); if (b.k !== "freres" || M.rnd(S) > .45) continue; const L = Object.keys(S.prov).filter(i => M.estOr(i) && S.prov[i].r === b.r && !["dam", "ale", "cai", "mos"].includes(i) && M.PROV[i].vois.some(v => S.prov[v]?.r === r)); if (!L.length) continue; const p = M.tire(S, L); if (M.forceRoy(S, r) * M.entre(S, .6, 1.2) > M.forceRoy(S, b.r) * .85) { M.changerMain(S, p, r); M.noter(S, `${tete(S, r).n} prend ${laVille(M.PROV[p].ville)} à ${M.nomRoyaume(S, b.r)}.`); } else { S.force[r] *= .95; M.noter(S, `${tete(S, r).n} et ${tete(S, b.r).n} se déchirent. La frontière respire.`, "bon"); } }
+  if (M.saison(S) === 1 && !calme(S)) for (const r of presentsR(S)) { const b = butDe(S, r); if (b.k !== "freres" || M.rnd(S) > .45) continue; const L = Object.keys(S.prov).filter(i => M.estOr(i) && S.prov[i].r === b.r && !["dam", "ale", "cai", "mos"].includes(i) && M.PROV[i].vois.some(v => S.prov[v]?.r === r)); if (!L.length) continue; const p = M.tire(S, L); if (M.forceRoy(S, r) * M.entre(S, .6, 1.2) > M.forceRoy(S, b.r) * .85) { M.changerMain(S, p, r); M.noter(S, `${tete(S, r).n} prend ${laVille(M.PROV[p].ville)} à ${M.nomRoyaume(S, b.r)}.`); } else { S.force[r] *= .95; M.noter(S, `${tete(S, r).n} et ${tete(S, b.r).n} se déchirent. La frontière respire.`, "bon"); } }
   if (S.ententes) S.ententes = S.ententes.filter(e => e.fin > S.tour && presentsR(S).includes(e.r) && presentsR(S).includes(e.contre)); for (const p of S.prisonniers || []) if (S.tour - p.t > 24 && M.rnd(S) < .1) { p.parti = 1; M.noter(S, `${p.n} meurt dans nos prisons.`); } S.prisonniers = (S.prisonniers || []).filter(p => !p.parti);
 }
 // ce qu'un combat laisse derrière lui ; d : { chute: true } si le chef ennemi est tombé sur le terrain

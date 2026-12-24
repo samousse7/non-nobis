@@ -6,7 +6,7 @@ function noms() { if (parNom) return parNom; const N = {}; FONDATEURS.forEach((d
 const melange = n => { n = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); n ^= n >>> 13; return (Math.imul(n, 0xc2b2ae35) ^ n >>> 16) >>> 0; };
 // un visage libre, si possible, parmi les frères vivants ; n'use pas le hasard de la partie
 export function attribuer(S, f) {
-  const d = noms()[f.nom]; if (d && (f.hist || f.cle)) return f.vis = d; const pris = new Set(Object.values(S.freres).filter(g => g !== f && g.vif && g.vis).map(g => g.vis)), i0 = melange(f.seed) % NANON; for (let i = 0; i < NANON; i++) { const c = "a_" + (i0 + i * 5) % NANON; if (!pris.has(c)) return f.vis = c; } return f.vis = "a_" + i0;
+  const d = f.nom === "Jacques de Molay" && !S.proces ? "n_molay" : noms()[f.nom]; if (d && (f.hist || f.cle)) return f.vis = d; const pris = new Set(Object.values(S.freres).filter(g => g !== f && g.vif && g.vis).map(g => g.vis)), i0 = melange(f.seed) % NANON; for (let i = 0; i < NANON; i++) { const c = "a_" + (i0 + i * 5) % NANON; if (!pris.has(c)) return f.vis = c; } return f.vis = "a_" + i0;
 }
 export const visage = (S, f) => f.vis && TRAITSV[f.vis] ? f.vis : attribuer(S, f);
 export function colonne(S, f) { const v = visage(S, f); if (v.startsWith("p_")) return ["pris", "mort"].includes(S.proces?.F[f.id]?.etat) ? 1 : 0; const an = 1119 + (f.vif ? S.tour : f.mort || 0) / 4 - f.ne; return an < 36 ? 0 : an < 54 ? 1 : 2; }
